@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CareLoop AI — Mental Health Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   MINDAI — ALL 14 FEATURES — ULTRA PREMIUM UI 2026
+   Design: Cosmic Neuro-Dark · Bioluminescent Accent System
+═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  /* Core palette */
+  --void:        #01030a;
+  --abyss:       #040810;
+  --deep:        #070d1a;
+  --layer1:      #0a1220;
+  --layer2:      #0e1828;
+  --layer3:      #131f30;
+  --glass:       rgba(10,18,32,0.8);
+  --glass2:      rgba(14,24,40,0.6);
+
+  /* Accent spectrum */
+  --neo:         #00f5d4;   /* neon teal - primary */
+  --neo2:        #00c9b1;   /* teal dim */
+  --plasma:      #7b5ea7;   /* deep violet */
+  --plasma2:     #a78bfa;   /* violet light */
+  --pulse:       #ff4d6d;   /* alert red */
+  --pulse2:      #ff85a1;   /* alert soft */
+  --volt:        #c8ff57;   /* electric lime */
+  --volt2:       #a8e63d;   /* lime dim */
+  --solar:       #ffbe0b;   /* amber gold */
+  --solar2:      #ffd166;   /* gold soft */
+  --frost:       #48cae4;   /* ice blue */
+  --frost2:      #90e0ef;   /* ice soft */
+
+  /* Text */
+  --t1: #f0f6ff;
+  --t2: #8da0bc;
+  --t3: #445566;
+  --t4: #1e2d3d;
+
+  /* Borders */
+  --b0: rgba(0,245,212,0.06);
+  --b1: rgba(0,245,212,0.14);
+  --b2: rgba(0,245,212,0.28);
+  --b3: rgba(0,245,212,0.50);
+
+  /* Fonts */
+  --fs: 'Satoshi', sans-serif;
+  --fd: 'Clash Display', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+
+  /* Radii */
+  --r1: 22px;
+  --r2: 14px;
+  --r3: 8px;
+
+  /* Easing */
+  --ez: cubic-bezier(0.16,1,0.3,1);
+  --tr: 0.38s var(--ez);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{background:var(--void);color:var(--t1);font-family:var(--fs);font-size:14px;line-height:1.65;overflow-x:hidden;min-height:100vh;}
+input,select,textarea,button{font-family:inherit;}
+a{text-decoration:none;color:inherit;}
+
+/* ── ATMOSPHERIC BG ── */
+.atmo{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.atmo-orb{position:absolute;border-radius:50%;filter:blur(120px);animation:orb 30s ease-in-out infinite;}
+.ao1{width:700px;height:700px;top:-250px;left:-200px;background:radial-gradient(circle,rgba(0,245,212,0.055),transparent 70%);animation-duration:28s;}
+.ao2{width:600px;height:600px;bottom:-200px;right:-150px;background:radial-gradient(circle,rgba(123,94,167,0.07),transparent 70%);animation-duration:22s;animation-delay:-8s;}
+.ao3{width:400px;height:400px;top:45%;left:55%;background:radial-gradient(circle,rgba(72,202,228,0.04),transparent 70%);animation-duration:18s;animation-delay:-15s;}
+.ao4{width:350px;height:350px;bottom:20%;left:20%;background:radial-gradient(circle,rgba(200,255,87,0.03),transparent 70%);animation-duration:24s;animation-delay:-5s;}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(35px,-28px) scale(1.08);}66%{transform:translate(-22px,20px) scale(0.94);}}
+
+/* Noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:998;opacity:0.5;}
+
+/* Canvas */
+#cvs{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ══════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════ */
+#app{position:relative;z-index:1;}
+.view{display:none;}
+.view.active{display:block;animation:viewIn 0.55s var(--ez) forwards;}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+.auth-scene{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;}
+
+/* Decorative grid lines */
+.auth-scene::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,212,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,212,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+.auth-box{width:100%;max-width:460px;position:relative;}
+
+.auth-brand{text-align:center;margin-bottom:44px;}
+.brain-mark{
+  width:84px;height:84px;border-radius:26px;
+  margin:0 auto 20px;
+  background:conic-gradient(from 225deg,rgba(0,245,212,0.15),rgba(123,94,167,0.2),rgba(0,245,212,0.1));
+  border:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;
+  position:relative;
+  box-shadow:0 0 60px rgba(0,245,212,0.12),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.brain-mark .ring{
+  position:absolute;border-radius:inherit;
+  border:1px solid rgba(0,245,212,0.15);
+  animation:ringPulse 3s ease-out infinite;
+}
+.brain-mark .ring:nth-child(1){inset:-10px;border-radius:36px;animation-delay:0s;}
+.brain-mark .ring:nth-child(2){inset:-20px;border-radius:46px;animation-delay:1s;opacity:0.5;}
+.brain-mark .ring:nth-child(3){inset:-30px;border-radius:56px;animation-delay:2s;opacity:0.25;}
+@keyframes ringPulse{0%{opacity:0.6;transform:scale(0.96);}100%{opacity:0;transform:scale(1.08);}}
+
+.brand-name{
+  font-family:var(--fd);font-size:40px;font-weight:700;
+  letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--neo) 0%,var(--frost) 45%,var(--plasma2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.brand-tagline{
+  font-family:var(--fm);font-size:10px;color:var(--t3);
+  letter-spacing:3px;text-transform:uppercase;margin-top:6px;
+}
+
+.auth-panel{
+  background:var(--glass);
+  border:1px solid var(--b0);
+  border-radius:var(--r1);
+  padding:42px;
+  backdrop-filter:blur(40px);
+  -webkit-backdrop-filter:blur(40px);
+  position:relative;overflow:hidden;
+  box-shadow:0 0 0 1px var(--b0),0 40px 80px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.auth-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neo),var(--frost),var(--plasma2),transparent);
+  opacity:0.4;
+}
+.auth-panel::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(0,245,212,0.04),transparent 60%);
+  pointer-events:none;
+}
+
+.auth-h{font-family:var(--fd);font-size:26px;font-weight:600;margin-bottom:30px;color:var(--t1);}
+
+.field{margin-bottom:20px;position:relative;}
+.field label{display:block;font-family:var(--fm);font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:2px;margin-bottom:9px;}
+.field input,.field select{
+  width:100%;background:rgba(0,245,212,0.025);
+  border:1px solid var(--b0);border-radius:var(--r2);
+  padding:14px 18px;color:var(--t1);font-size:14px;outline:none;transition:var(--tr);
+}
+.field input:focus,.field select:focus{
+  border-color:var(--neo);background:rgba(0,245,212,0.05);
+  box-shadow:0 0 0 3px rgba(0,245,212,0.08),0 0 24px rgba(0,245,212,0.06);
+}
+.field input::placeholder{color:var(--t4);}
+
+.btn-neo{
+  width:100%;padding:16px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(0,245,212,0.12),rgba(72,202,228,0.08));
+  border:1px solid var(--neo);border-radius:var(--r2);
+  color:var(--neo);font-family:var(--fd);font-size:15px;font-weight:600;
+  cursor:pointer;transition:var(--tr);letter-spacing:0.3px;
+}
+.btn-neo::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--neo),var(--frost));opacity:0;transition:opacity 0.35s;}
+.btn-neo:hover::before{opacity:1;}
+.btn-neo:hover{color:var(--void);box-shadow:0 0 40px rgba(0,245,212,0.3);}
+.btn-neo:active{transform:scale(0.98);}
+.btn-neo span{position:relative;z-index:1;}
+
+.auth-switch{text-align:center;margin-top:22px;font-size:13px;color:var(--t3);}
+.auth-switch a{color:var(--neo);cursor:pointer;transition:color 0.2s;}
+.auth-switch a:hover{color:var(--frost);}
+
+/* ══════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════ */
+.shell{display:flex;min-height:100vh;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:256px;position:fixed;top:0;left:0;bottom:0;z-index:200;
+  background:linear-gradient(180deg,var(--abyss),var(--deep));
+  border-right:1px solid var(--b0);
+  display:flex;flex-direction:column;
+  transition:transform 0.38s var(--ez);
+}
+.sb-top{padding:26px 20px 22px;border-bottom:1px solid var(--b0);display:flex;align-items:center;gap:12px;}
+.sb-mark{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 0deg,rgba(0,245,212,0.25),rgba(123,94,167,0.2),rgba(0,245,212,0.15));border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:18px;animation:markSpin 12s linear infinite;}
+@keyframes markSpin{from{filter:hue-rotate(0deg);}to{filter:hue-rotate(360deg);}}
+.sb-brand{font-family:var(--fd);font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--neo),var(--frost));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sb-ver{font-family:var(--fm);font-size:9px;color:var(--t4);letter-spacing:1.5px;}
+
+.sb-body{flex:1;padding:14px 10px;overflow-y:auto;}
+.sb-body::-webkit-scrollbar{width:0;}
+.sb-sec{font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:2.5px;padding:10px 12px 6px;margin-top:4px;}
+
+.sb-link{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:var(--r3);
+  cursor:pointer;transition:var(--tr);
+  color:var(--t3);font-size:13px;font-weight:400;
+  margin-bottom:2px;position:relative;
+  border:1px solid transparent;
+}
+.sb-link:hover{background:rgba(0,245,212,0.04);color:var(--t2);border-color:var(--b0);}
+.sb-link.on{
+  background:linear-gradient(90deg,rgba(0,245,212,0.09),rgba(72,202,228,0.04));
+  color:var(--neo);font-weight:500;border-color:rgba(0,245,212,0.12);
+}
+.sb-link.on::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:2px;background:linear-gradient(180deg,var(--neo),var(--frost));border-radius:0 2px 2px 0;}
+.sb-ico{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:rgba(0,245,212,0.12);border:1px solid rgba(0,245,212,0.2);color:var(--neo);font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:20px;letter-spacing:0.5px;}
+.sb-badge.hot{background:rgba(255,77,109,0.12);border-color:rgba(255,77,109,0.25);color:var(--pulse);}
+
+.sb-foot{padding:14px;border-top:1px solid var(--b0);}
+.sb-user{display:flex;align-items:center;gap:10px;}
+.sb-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;background:conic-gradient(from 0deg,var(--neo),var(--frost),var(--plasma2));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:12px;font-weight:600;color:var(--void);box-shadow:0 0 14px rgba(0,245,212,0.35);animation:markSpin 8s linear infinite;}
+.sb-uname{font-size:13px;font-weight:500;color:var(--t1);}
+.sb-ustatus{font-family:var(--fm);font-size:9px;color:var(--volt2);display:flex;align-items:center;gap:5px;margin-top:2px;}
+.sb-ustatus::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--volt2);box-shadow:0 0 6px var(--volt2);display:inline-block;animation:blink 2.5s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.btn-out{margin-left:auto;width:28px;height:28px;border-radius:7px;background:transparent;border:1px solid var(--b0);color:var(--t3);cursor:pointer;font-size:13px;transition:var(--tr);display:flex;align-items:center;justify-content:center;}
+.btn-out:hover{border-color:var(--pulse);color:var(--pulse);}
+
+/* ── CONTENT AREA ── */
+.content{margin-left:256px;flex:1;padding:36px 32px;min-height:100vh;}
+.page{display:none;animation:pageIn 0.5s var(--ez) forwards;}
+.page.on{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* Page header */
+.ph{margin-bottom:34px;}
+.ph-bc{font-family:var(--fm);font-size:10px;color:var(--t4);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.ph-bc::before{content:'//';color:var(--neo);opacity:0.5;font-size:12px;}
+.ph h1{font-family:var(--fd);font-size:34px;font-weight:600;color:var(--t1);line-height:1.1;letter-spacing:-0.8px;}
+.ph p{color:var(--t3);font-size:13px;margin-top:8px;line-height:1.6;}
+
+/* ── GRID ── */
+.g{display:grid;gap:18px;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+
+/* ── CARDS ── */
+.card{
+  background:var(--glass);
+  border:1px solid var(--b0);
+  border-radius:var(--r1);
+  padding:24px;
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  transition:var(--tr);
+  box-shadow:0 2px 20px rgba(0,0,0,0.25),inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.card:hover{border-color:var(--b1);transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,0,0,0.35),0 0 0 1px var(--b1);}
+.card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,245,212,0.25),transparent);opacity:0;transition:opacity 0.3s;}
+.card:hover::after{opacity:1;}
+.shine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;}
+.cn .shine{background:radial-gradient(ellipse 100% 70% at 0% 0%,rgba(0,245,212,0.06),transparent 60%);}
+.cp .shine{background:radial-gradient(ellipse 100% 70% at 100% 0%,rgba(123,94,167,0.07),transparent 60%);}
+.cf .shine{background:radial-gradient(ellipse 100% 70% at 0% 100%,rgba(72,202,228,0.06),transparent 60%);}
+.cv .shine{background:radial-gradient(ellipse 100% 70% at 50% 0%,rgba(200,255,87,0.05),transparent 60%);}
+.cs .shine{background:radial-gradient(ellipse 100% 70% at 100% 100%,rgba(255,77,109,0.06),transparent 60%);}
+.cg .shine{background:radial-gradient(ellipse 100% 70% at 50% 100%,rgba(255,190,11,0.05),transparent 60%);}
+
+.ct{font-family:var(--fd);font-size:15px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;color:var(--t1);}
+.cs-sub{font-family:var(--fm);font-size:9px;color:var(--t4);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;}
+.sep{height:1px;background:var(--b0);margin:16px 0;}
+
+/* ── STAT CARDS ── */
+.stat{display:flex;flex-direction:column;gap:12px;}
+.stat-row{display:flex;justify-content:space-between;align-items:flex-start;}
+.stat-lbl{font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1.5px;}
+.stat-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.si-n{background:rgba(0,245,212,0.1);box-shadow:0 0 10px rgba(0,245,212,0.08);}
+.si-p{background:rgba(123,94,167,0.12);}
+.si-f{background:rgba(72,202,228,0.1);}
+.si-v{background:rgba(200,255,87,0.1);}
+.si-s{background:rgba(255,77,109,0.1);}
+.si-g{background:rgba(255,190,11,0.1);}
+.stat-val{font-family:var(--fd);font-size:38px;font-weight:600;color:var(--t1);line-height:1;letter-spacing:-1.5px;}
+.delta{font-family:var(--fm);font-size:11px;display:flex;align-items:center;gap:4px;}
+.up{color:var(--volt);}
+.dn{color:var(--pulse2);}
+
+/* ── EMOTION METERS ── */
+.em-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.em-name{font-size:12px;color:var(--t2);}
+.em-pct{font-family:var(--fm);font-size:11px;color:var(--t3);}
+.em-track{height:4px;background:rgba(255,255,255,0.04);border-radius:10px;margin-bottom:12px;overflow:visible;position:relative;}
+.em-fill{height:4px;border-radius:10px;transition:width 1.4s var(--ez);position:relative;}
+.em-fill::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:inherit;filter:brightness(1.5);box-shadow:0 0 7px currentColor;}
+.ef1{background:linear-gradient(90deg,#ffbe0b,#ff9f0a);}
+.ef2{background:linear-gradient(90deg,#c8ff57,#88d900);}
+.ef3{background:linear-gradient(90deg,#ff4d6d,#c9184a);}
+.ef4{background:linear-gradient(90deg,#48cae4,#0096c7);}
+.ef5{background:linear-gradient(90deg,#a78bfa,#7c3aed);}
+.ef6{background:linear-gradient(90deg,#00f5d4,#00b4d8);}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-family:var(--fm);font-size:10px;}
+.tn{background:rgba(0,245,212,0.08);color:var(--neo);border:1px solid rgba(0,245,212,0.18);}
+.tp{background:rgba(167,139,250,0.1);color:var(--plasma2);border:1px solid rgba(167,139,250,0.2);}
+.tf{background:rgba(72,202,228,0.08);color:var(--frost);border:1px solid rgba(72,202,228,0.18);}
+.tv{background:rgba(200,255,87,0.08);color:var(--volt);border:1px solid rgba(200,255,87,0.18);}
+.ts{background:rgba(255,77,109,0.08);color:var(--pulse);border:1px solid rgba(255,77,109,0.18);}
+.tg{background:rgba(255,190,11,0.08);color:var(--solar);border:1px solid rgba(255,190,11,0.18);}
+
+/* ── BUTTONS ── */
+.btn{padding:12px 22px;border-radius:var(--r2);font-family:var(--fd);font-size:14px;font-weight:500;cursor:pointer;transition:var(--tr);border:none;}
+.btn-n{background:linear-gradient(135deg,rgba(0,245,212,0.15),rgba(72,202,228,0.1));border:1px solid var(--neo);color:var(--neo);position:relative;overflow:hidden;}
+.btn-n::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--neo),var(--frost));opacity:0;transition:opacity 0.35s;}
+.btn-n:hover::before{opacity:1;}
+.btn-n:hover{color:var(--void);box-shadow:0 0 30px rgba(0,245,212,0.25);}
+.btn-n span{position:relative;z-index:1;}
+.btn-n:active{transform:scale(0.97);}
+.btn-p{background:rgba(255,77,109,0.1);border:1px solid rgba(255,77,109,0.3);color:var(--pulse);}
+.btn-p:hover{background:rgba(255,77,109,0.18);}
+.btn-g{background:rgba(200,255,87,0.08);border:1px solid rgba(200,255,87,0.25);color:var(--volt);}
+.btn-full{width:100%;}
+
+/* Form fields */
+.fi{width:100%;background:rgba(0,245,212,0.025);border:1px solid var(--b0);border-radius:var(--r3);padding:12px 16px;color:var(--t1);font-size:13px;font-family:var(--fs);outline:none;transition:var(--tr);}
+.fi:focus{border-color:var(--neo);background:rgba(0,245,212,0.05);box-shadow:0 0 0 3px rgba(0,245,212,0.07);}
+.fi::placeholder{color:var(--t4);}
+.fi-label{font-family:var(--fm);font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:2px;margin-bottom:7px;display:block;}
+.fi-group{margin-bottom:16px;}
+
+/* Toggle */
+.tog{width:40px;height:21px;border-radius:11px;background:rgba(255,255,255,0.06);border:none;cursor:pointer;position:relative;transition:var(--tr);flex-shrink:0;}
+.tog.on{background:var(--volt2);box-shadow:0 0 10px rgba(168,230,61,0.3);}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:var(--tr);box-shadow:0 1px 3px rgba(0,0,0,0.3);}
+.tog.on::after{transform:translateX(19px);}
+
+/* Chart wrapper */
+.cw{position:relative;height:230px;}
+
+/* Timeline */
+.tl{padding-left:22px;position:relative;}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--neo),var(--frost),var(--plasma2),transparent);}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--neo);border:2px solid var(--abyss);box-shadow:0 0 8px rgba(0,245,212,0.7);}
+.tl-date{font-family:var(--fm);font-size:9px;color:var(--t4);margin-bottom:3px;letter-spacing:0.5px;}
+.tl-txt{font-size:13px;color:var(--t2);}
+
+/* Toast */
+.toast-area{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--layer3);border:1px solid var(--b0);border-radius:var(--r2);padding:13px 17px;min-width:260px;max-width:360px;display:flex;align-items:center;gap:11px;box-shadow:0 8px 32px rgba(0,0,0,0.6);animation:tIn 0.4s var(--ez);}
+@keyframes tIn{from{opacity:0;transform:translateX(60px);}to{opacity:1;transform:translateX(0);}}
+@keyframes tOut{to{opacity:0;transform:translateX(60px);}}
+.toast.bye{animation:tOut 0.3s var(--ez) forwards;}
+.toast-ico{font-size:16px;flex-shrink:0;}.toast-msg{flex:1;font-size:13px;color:var(--t2);}.toast-x{background:none;border:none;color:var(--t4);cursor:pointer;font-size:14px;padding:0;}
+
+/* Crisis banner */
+.crisis{background:linear-gradient(135deg,rgba(255,77,109,0.1),rgba(200,40,70,0.07));border:1px solid rgba(255,77,109,0.35);border-radius:var(--r2);padding:15px 20px;display:flex;align-items:center;gap:13px;margin-bottom:22px;animation:crisisPulse 2s ease-in-out infinite;}
+@keyframes crisisPulse{0%,100%{box-shadow:none;}50%{box-shadow:0 0 20px rgba(255,77,109,0.15);}}
+.crisis-ico{font-size:22px;flex-shrink:0;animation:cIconPulse 1s infinite;}
+@keyframes cIconPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+.crisis-txt{flex:1;}
+.crisis-txt strong{color:var(--pulse);font-family:var(--fd);font-size:14px;}
+.crisis-txt p{font-size:12px;color:var(--t3);margin-top:2px;}
+.btn-crisis{background:var(--pulse);border:none;border-radius:7px;color:#fff;padding:9px 16px;font-family:var(--fd);font-weight:600;font-size:12px;cursor:pointer;transition:var(--tr);white-space:nowrap;}
+.btn-crisis:hover{transform:scale(1.04);box-shadow:0 4px 16px rgba(255,77,109,0.4);}
+
+/* Mood picker */
+.mood-g{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:16px 0;}
+.mood-o{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 6px;border-radius:var(--r2);border:1px solid var(--b0);background:rgba(255,255,255,0.015);cursor:pointer;transition:var(--tr);}
+.mood-o:hover{background:rgba(0,245,212,0.05);border-color:var(--b1);transform:scale(1.05);}
+.mood-o.sel{border-color:var(--neo);background:rgba(0,245,212,0.09);box-shadow:0 0 16px rgba(0,245,212,0.12);}
+.mood-em{font-size:30px;transition:transform 0.25s var(--ez);}
+.mood-o:hover .mood-em,.mood-o.sel .mood-em{transform:scale(1.2);}
+.mood-nm{font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.5px;}
+
+/* Chat */
+.chat-box{display:flex;flex-direction:column;height:580px;background:var(--glass);border:1px solid var(--b0);border-radius:var(--r1);overflow:hidden;backdrop-filter:blur(24px);}
+.chat-hd{padding:16px 20px;border-bottom:1px solid var(--b0);display:flex;align-items:center;gap:13px;background:linear-gradient(90deg,rgba(0,245,212,0.035),rgba(72,202,228,0.02));}
+.ai-globe{width:42px;height:42px;border-radius:50%;background:conic-gradient(from 0deg,var(--neo),var(--frost),var(--plasma2),var(--neo));display:flex;align-items:center;justify-content:center;font-size:18px;animation:markSpin 6s linear infinite;box-shadow:0 0 18px rgba(0,245,212,0.3);flex-shrink:0;position:relative;}
+.ai-globe::after{content:'';position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:var(--volt);border:2px solid var(--layer1);box-shadow:0 0 6px var(--volt);animation:blink 2.5s infinite;}
+.ai-nm{font-family:var(--fd);font-size:14px;font-weight:600;}
+.ai-st{font-family:var(--fm);font-size:9px;color:var(--volt);letter-spacing:1.5px;text-transform:uppercase;}
+.lang-pick{background:rgba(0,245,212,0.06);border:1px solid var(--b0);border-radius:7px;color:var(--t2);font-family:var(--fm);font-size:11px;padding:5px 10px;cursor:pointer;outline:none;margin-left:auto;}
+
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:13px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--b1);border-radius:2px;}
+
+.msg{display:flex;gap:9px;animation:msgIn 0.4s var(--ez);}
+.msg.usr{flex-direction:row-reverse;}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.msg-av{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;}
+.msg-av.ai-av{background:conic-gradient(from 0deg,var(--neo),var(--frost),var(--plasma2));font-size:15px;animation:markSpin 8s linear infinite;}
+.msg-av.usr-av{background:conic-gradient(from 180deg,var(--volt),var(--neo));color:var(--void);}
+.bubble{max-width:72%;padding:10px 15px;font-size:13px;line-height:1.65;border-radius:18px;}
+.ai .bubble{background:var(--layer2);border:1px solid var(--b0);border-radius:4px 18px 18px 18px;color:var(--t1);}
+.usr .bubble{background:linear-gradient(135deg,rgba(0,245,212,0.13),rgba(72,202,228,0.09));border:1px solid rgba(0,245,212,0.18);border-radius:18px 4px 18px 18px;color:var(--t1);}
+.btime{font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:3px;}
+.ai .btime{text-align:left;}.usr .btime{text-align:right;}
+.typing{display:flex;gap:4px;padding:10px 14px;background:var(--layer2);border:1px solid var(--b0);border-radius:4px 18px 18px 18px;width:fit-content;}
+.td{width:6px;height:6px;border-radius:50%;animation:td 1.2s ease-in-out infinite;}
+.td:nth-child(1){background:var(--neo);animation-delay:0s;}
+.td:nth-child(2){background:var(--frost);animation-delay:0.2s;}
+.td:nth-child(3){background:var(--plasma2);animation-delay:0.4s;}
+@keyframes td{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-7px);}}
+
+.chat-foot{padding:12px 16px;border-top:1px solid var(--b0);display:flex;gap:9px;align-items:flex-end;}
+.chat-ta{flex:1;background:rgba(0,245,212,0.03);border:1px solid var(--b0);border-radius:10px;padding:10px 14px;color:var(--t1);font-size:13px;outline:none;resize:none;max-height:100px;line-height:1.55;transition:var(--tr);}
+.chat-ta:focus{border-color:var(--neo);background:rgba(0,245,212,0.06);}
+.chat-ta::placeholder{color:var(--t4);}
+.send-b{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--neo),var(--frost));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--void);transition:var(--tr);box-shadow:0 4px 14px rgba(0,245,212,0.25);}
+.send-b:hover{transform:scale(1.09);box-shadow:0 6px 22px rgba(0,245,212,0.4);}
+.mic-b{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid var(--b0);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;transition:var(--tr);color:var(--t3);}
+.mic-b:hover{border-color:var(--volt);color:var(--volt);}
+.mic-b.rec{border-color:var(--pulse);color:var(--pulse);animation:micPulse 1s infinite;}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,0.4);}50%{box-shadow:0 0 0 7px rgba(255,77,109,0);}}
+
+/* Quick prompts */
+.qp-wrap{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;}
+.qp{padding:6px 13px;border-radius:20px;border:1px solid var(--b0);background:rgba(255,255,255,0.015);cursor:pointer;font-size:11px;color:var(--t3);transition:var(--tr);font-family:var(--fm);}
+.qp:hover{background:rgba(0,245,212,0.06);border-color:var(--b1);color:var(--t2);}
+
+/* Risk gauge */
+.risk-ring{position:relative;width:150px;height:75px;margin:10px auto;}
+.risk-val{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:28px;font-weight:600;}
+.risk-lbl{text-align:center;font-family:var(--fm);font-size:9px;text-transform:uppercase;letter-spacing:2px;margin-top:3px;}
+
+/* Streak */
+.streak-big{text-align:center;padding:18px 0;}
+.streak-num{font-family:var(--fd);font-size:62px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--solar),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* Memory item */
+.mem-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.mem-item:last-child{border-bottom:none;}
+.mem-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.mem-txt{font-size:12px;color:var(--t3);line-height:1.55;}
+.mem-date{font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;}
+
+/* Admin table */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{padding:10px 14px;font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--b0);text-align:left;}
+.tbl td{padding:12px 14px;font-size:12px;border-bottom:1px solid rgba(255,255,255,0.025);}
+.tbl tr:hover td{background:rgba(0,245,212,0.02);}
+.st-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;}
+.st-dot::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.std-a::before{background:var(--volt);box-shadow:0 0 6px var(--volt);}
+.std-w::before{background:var(--solar);}
+.std-c::before{background:var(--pulse);animation:blink 1s infinite;}
+
+/* Lang pills */
+.lpills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.lpill{padding:5px 13px;border-radius:20px;border:1px solid var(--b0);font-family:var(--fm);font-size:10px;cursor:pointer;transition:var(--tr);background:rgba(255,255,255,0.02);color:var(--t3);}
+.lpill:hover,.lpill.on{background:rgba(0,245,212,0.09);border-color:var(--neo);color:var(--neo);}
+
+/* Log entries */
+.log-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);align-items:flex-start;}
+.log-time{font-family:var(--fm);font-size:10px;flex-shrink:0;padding-top:1px;width:46px;}
+.log-msg{font-size:12px;color:var(--t3);line-height:1.5;}
+.log-badge{font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:4px;flex-shrink:0;margin-left:auto;}
+.lb-info{background:rgba(0,245,212,0.08);color:var(--neo);}
+.lb-warn{background:rgba(255,190,11,0.1);color:var(--solar);}
+.lb-err{background:rgba(255,77,109,0.1);color:var(--pulse);}
+.lb-ok{background:rgba(200,255,87,0.08);color:var(--volt);}
+
+/* API endpoint cards */
+.api-ep{padding:13px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r2);margin-bottom:9px;display:flex;align-items:center;gap:12px;transition:var(--tr);}
+.api-ep:hover{background:rgba(0,245,212,0.03);border-color:var(--b1);}
+.api-method{font-family:var(--fm);font-size:10px;padding:3px 9px;border-radius:5px;flex-shrink:0;font-weight:500;}
+.mGET{background:rgba(200,255,87,0.1);color:var(--volt);border:1px solid rgba(200,255,87,0.2);}
+.mPOST{background:rgba(0,245,212,0.1);color:var(--neo);border:1px solid rgba(0,245,212,0.2);}
+.mDEL{background:rgba(255,77,109,0.1);color:var(--pulse);border:1px solid rgba(255,77,109,0.2);}
+.mPUT{background:rgba(167,139,250,0.1);color:var(--plasma2);border:1px solid rgba(167,139,250,0.2);}
+.api-path{font-family:var(--fm);font-size:12px;color:var(--t2);flex:1;}
+.api-desc{font-size:11px;color:var(--t4);}
+
+/* Progress bars */
+.pb-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;font-family:var(--fm);color:var(--t3);}
+.pb-track{height:4px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.pb-fill{height:4px;border-radius:10px;transition:width 1.2s var(--ez);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.sidebar{transform:translateX(-100%);}.sidebar.open{transform:translateX(0);}.content{margin-left:0;padding:20px;}.g4{grid-template-columns:repeat(2,1fr);}.g3,.g2{grid-template-columns:1fr;}.ham{display:flex!important;}}
+.ham{display:none;position:fixed;top:14px;left:14px;z-index:300;background:var(--layer1);border:1px solid var(--b0);border-radius:9px;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:var(--t1);}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:199;backdrop-filter:blur(8px);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--b1);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ATMOSPHERE -->
+<div class="atmo"><div class="atmo-orb ao1"></div><div class="atmo-orb ao2"></div><div class="atmo-orb ao3"></div><div class="atmo-orb ao4"></div></div>
+<canvas id="cvs"></canvas>
+<div class="toast-area" id="toasts"></div>
+<button class="ham" id="ham" onclick="toggleSB()">☰</button>
+<div class="overlay" id="ov" onclick="closeSB()"></div>
+
+<div id="app">
+
+<!-- ══════════════════════════════════════════
+  LOGIN
+══════════════════════════════════════════ -->
+<div class="view active" id="v-login">
+  <div class="auth-scene">
+    <div class="auth-box">
+      <div class="auth-brand">
+        <div class="brain-mark">
+          <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+          🧠
+        </div>
+        <div class="brand-name">CareLoop AI</div>
+        <div class="brand-tagline">Complete Mental Health Platform · 2026</div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-h">Sign in to your account</div>
+        <div class="field"><label>Email</label><input type="email" id="lE" value="demo@mindai.com" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" id="lP" value="demo1234" placeholder="••••••••"/></div>
+        <button class="btn-neo" onclick="doLogin()"><span>Continue →</span></button>
+        <div class="auth-switch">No account? <a onclick="showV('v-reg')">Create one free</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  REGISTER
+══════════════════════════════════════════ -->
+<div class="view" id="v-reg">
+  <div class="auth-scene">
+    <div class="auth-box">
+      <div class="auth-brand">
+        <div class="brain-mark"><div class="ring"></div>🧠</div>
+        <div class="brand-name">CareLoop AI</div>
+        <div class="brand-tagline">Begin Your Wellness Journey</div>
+      </div>
+      <div class="auth-panel">
+        <div class="auth-h">Create your account</div>
+        <div class="field"><label>Full Name</label><input type="text" id="rN" placeholder="Jane Doe"/></div>
+        <div class="field"><label>Email</label><input type="email" id="rE" placeholder="you@example.com"/></div>
+        <div class="field"><label>Password</label><input type="password" id="rP" placeholder="Strong password"/></div>
+        <button class="btn-neo" onclick="doReg()"><span>Create Account →</span></button>
+        <div class="auth-switch">Have an account? <a onclick="showV('v-login')">Sign in</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+  MAIN APP
+══════════════════════════════════════════ -->
+<div class="view" id="v-app">
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sb">
+  <div class="sb-top">
+    <div class="sb-mark">🧠</div>
+    <div><div class="sb-brand">CareLoop AI</div><div class="sb-ver">v3.0 · 2026</div></div>
+  </div>
+  <nav class="sb-body">
+    <div class="sb-sec">Core</div>
+    <div class="sb-link on" onclick="gp('p-dashboard')" id="nl-dashboard"><span class="sb-ico">◈</span>Dashboard</div>
+
+    <div class="sb-sec">AI Features</div>
+    <div class="sb-link" onclick="gp('p-emotion')" id="nl-emotion"><span class="sb-ico">🧬</span>Emotion Detection<span class="sb-badge">AI</span></div>
+    <div class="sb-link" onclick="gp('p-prediction')" id="nl-prediction"><span class="sb-ico">🔮</span>Mood Prediction<span class="sb-badge">AI</span></div>
+    <div class="sb-link" onclick="gp('p-memory')" id="nl-memory"><span class="sb-ico">💾</span>Emotion Memory</div>
+    <div class="sb-link" onclick="gp('p-chat')" id="nl-chat"><span class="sb-ico">💬</span>AI Therapist<span class="sb-badge hot">Live</span></div>
+    <div class="sb-link" onclick="gp('p-voice')" id="nl-voice"><span class="sb-ico">🎤</span>Voice AI</div>
+
+    <div class="sb-sec">Analytics</div>
+    <div class="sb-link" onclick="gp('p-analytics')" id="nl-analytics"><span class="sb-ico">📊</span>Analytics Dashboard</div>
+    <div class="sb-link" onclick="gp('p-depression')" id="nl-depression"><span class="sb-ico">🛡️</span>Depression Risk</div>
+    <div class="sb-link" onclick="gp('p-crisis')" id="nl-crisis"><span class="sb-ico">🚨</span>Crisis Detection</div>
+    <div class="sb-link" onclick="gp('p-timeline')" id="nl-timeline"><span class="sb-ico">📈</span>Emotion Timeline</div>
+
+    <div class="sb-sec">System</div>
+    <div class="sb-link" onclick="gp('p-logging')" id="nl-logging"><span class="sb-ico">📝</span>Logging System</div>
+    <div class="sb-link" onclick="gp('p-api')" id="nl-api"><span class="sb-ico">⚡</span>Health Monitor API</div>
+    <div class="sb-link" onclick="gp('p-backend')" id="nl-backend"><span class="sb-ico">🏗️</span>Backend Architecture</div>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-av" id="sbAv">JD</div>
+      <div><div class="sb-uname" id="sbName">John Doe</div><div class="sb-ustatus">Neural Active</div></div>
+      <button class="btn-out" onclick="doLogout()" title="Logout">⎋</button>
+    </div>
+  </div>
+</aside>
+
+<main class="content">
+
+<!-- ════════════════════════════
+  PAGE 1: DASHBOARD
+════════════════════════════ -->
+<div class="page on" id="p-dashboard">
+  <div class="ph"><div class="ph-bc">Overview</div><h1 id="greeting">Good morning 👋</h1><p>Your complete mental wellness command center.</p></div>
+
+  <div class="crisis" id="crisisBar" style="display:none;">
+    <span class="crisis-ico">🚨</span>
+    <div class="crisis-txt"><strong>Crisis Alert — Immediate Action Required</strong><p>AI has detected high-risk distress patterns. Please contact a professional or emergency services.</p></div>
+    <button class="btn-crisis" onclick="crisisHelp()">Get Help Now</button>
+  </div>
+
+  <div class="g g4" style="margin-bottom:18px;">
+    <div class="card cn stat"><div class="shine"></div>
+      <div class="stat-row"><span class="stat-lbl">Mood Score</span><div class="stat-ico si-n">😊</div></div>
+      <div class="stat-val" id="sMood">7.4</div><div class="delta up">↑ 12% this week</div>
+    </div>
+    <div class="card cp stat"><div class="shine"></div>
+      <div class="stat-row"><span class="stat-lbl">Streak</span><div class="stat-ico si-p">🔥</div></div>
+      <div class="stat-val">14</div><div class="delta up">↑ days in a row</div>
+    </div>
+    <div class="card cv stat"><div class="shine"></div>
+      <div class="stat-row"><span class="stat-lbl">AI Sessions</span><div class="stat-ico si-v">💬</div></div>
+      <div class="stat-val">38</div><div class="delta up">↑ 5 this week</div>
+    </div>
+    <div class="card cs stat"><div class="shine"></div>
+      <div class="stat-row"><span class="stat-lbl">Risk Level</span><div class="stat-ico si-s">🛡️</div></div>
+      <div class="stat-val" id="sRisk" style="font-size:24px;padding-top:8px;">Low</div><div class="delta up" id="sRiskD">▼ Improved</div>
+    </div>
+  </div>
+
+  <div class="g g2" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">📊 7-Day Mood Chart</div><div class="cs-sub">Live emotional timeline</div>
+      <div class="cw"><canvas id="dashMood"></canvas></div>
+    </div>
+    <div class="card cp"><div class="shine"></div>
+      <div class="ct">🧬 Emotion State</div><div class="cs-sub">AI real-time analysis</div>
+      <div style="margin-top:10px;">
+        <div class="em-row"><span class="em-name">Joy</span><span class="em-pct" id="eJoyV">72%</span></div><div class="em-track"><div class="em-fill ef1" id="eJoy" style="width:0%"></div></div>
+        <div class="em-row"><span class="em-name">Calm</span><span class="em-pct" id="eCalmV">58%</span></div><div class="em-track"><div class="em-fill ef2" id="eCalm" style="width:0%"></div></div>
+        <div class="em-row"><span class="em-name">Anxiety</span><span class="em-pct" id="eAnxV">23%</span></div><div class="em-track"><div class="em-fill ef3" id="eAnx" style="width:0%"></div></div>
+        <div class="em-row"><span class="em-name">Focus</span><span class="em-pct" id="eFocV">65%</span></div><div class="em-track"><div class="em-fill ef4" id="eFoc" style="width:0%"></div></div>
+        <div class="em-row"><span class="em-name">Energy</span><span class="em-pct" id="eNrgV">44%</span></div><div class="em-track"><div class="em-fill ef5" id="eNrg" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g g3">
+    <div class="card cs" style="text-align:center;"><div class="shine"></div>
+      <div class="ct" style="justify-content:center;">🛡️ Depression Risk AI</div>
+      <div class="cs-sub" style="text-align:center;">Pattern analysis score</div>
+      <div class="risk-ring">
+        <svg viewBox="0 0 150 75" style="width:150px;height:75px;">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c8ff57"/><stop offset="50%" stop-color="#ffbe0b"/><stop offset="100%" stop-color="#ff4d6d"/></linearGradient></defs>
+          <path d="M 8 73 A 67 67 0 0 1 142 73" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 8 73 A 67 67 0 0 1 142 73" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="210" stroke-dashoffset="147" id="riskArc"/>
+        </svg>
+        <div class="risk-val" style="color:var(--volt2);">30%</div>
+      </div>
+      <div class="risk-lbl" style="color:var(--volt2);">LOW RISK</div>
+    </div>
+    <div class="card cg"><div class="shine"></div>
+      <div class="ct">🔥 Wellness Streak</div>
+      <div class="streak-big"><div style="font-size:26px;">🔥</div><div class="streak-num">14</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:2px;margin-top:5px;">Day Streak</div></div>
+      <div class="sep"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;"><span class="tag tn">✓ Mood</span><span class="tag tf">✓ Chat</span><span class="tag tp">✓ Journal</span></div>
+    </div>
+    <div class="card cf"><div class="shine"></div>
+      <div class="ct">🤖 AI Insight</div><div class="cs-sub">Personalized recommendation</div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.75;padding-left:12px;border-left:2px solid var(--neo);font-style:italic;" id="aiInsight">"Your mood patterns show a consistent dip on Monday mornings. A short mindfulness session could boost your baseline mood by 1.2 points."</div>
+      <div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:12px;text-transform:uppercase;letter-spacing:1px;">Confidence: 87% · 14-day model</div>
+    </div>
+  </div>
+
+  <div class="g g3" style="margin-bottom:18px;" id="voice-hub-row">
+
+    <!-- ① LIVE VOICE ASSISTANT -->
+    <div class="card va-card" id="vaCard">
+      <div class="card-shine"></div>
+      <div class="va-header">
+        <div class="va-orb-wrap">
+          <div class="va-ring r1"></div>
+          <div class="va-ring r2"></div>
+          <div class="va-ring r3"></div>
+          <div class="va-orb" id="vaOrb" onclick="toggleVA()">
+            <svg id="vaIcon" viewBox="0 0 32 32" fill="none" width="28" height="28">
+              <path d="M16 4C13.8 4 12 5.8 12 8v10c0 2.2 1.8 4 4 4s4-1.8 4-4V8c0-2.2-1.8-4-4-4z" fill="currentColor" opacity="0.9"/>
+              <path d="M8 17c0 4.4 3.6 8 8 8s8-3.6 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <line x1="16" y1="25" x2="16" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="12" y1="29" x2="20" y2="29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="va-title-block">
+          <div class="ct" style="margin-bottom:3px;">🎙️ Voice Assistant</div>
+          <div class="va-status" id="vaStatus">
+            <span class="va-status-dot" id="vaStatusDot"></span>
+            <span id="vaStatusText">Tap orb to activate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waveform visualizer -->
+      <div class="va-wave-wrap" id="vaWaveWrap">
+        <canvas id="vaWaveCanvas" width="280" height="52"></canvas>
+      </div>
+
+      <!-- Live transcript -->
+      <div class="va-transcript" id="vaTranscript">
+        <span class="va-transcript-placeholder">Your words will appear here…</span>
+      </div>
+
+      <!-- VA Controls -->
+      <div class="va-controls">
+        <button class="va-btn va-btn-main" id="vaBtnMain" onclick="toggleVA()">
+          <span id="vaBtnLabel">🎙️ Start Voice</span>
+        </button>
+        <button class="va-btn va-btn-stop" onclick="stopVA()" id="vaBtnStop" style="display:none;">⏹ Stop</button>
+        <button class="va-btn va-btn-read" onclick="vaReadPage()" title="Read page aloud">🔊</button>
+      </div>
+
+      <!-- Quick VA commands -->
+      <div class="va-commands">
+        <div class="cs-lbl" style="margin-bottom:8px;">Say a command:</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="va-cmd" onclick="vaCmdSim('how am I feeling today')">How am I feeling?</span>
+          <span class="va-cmd" onclick="vaCmdSim('start breathing exercise')">Start breathing</span>
+          <span class="va-cmd" onclick="vaCmdSim('read my mood score')">Read my score</span>
+          <span class="va-cmd" onclick="vaCmdSim('I feel anxious')">I feel anxious</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② SCREEN READER -->
+    <div class="card sr-card" id="srCard">
+      <div class="card-shine"></div>
+      <div class="ct">📖 Screen Reader</div>
+      <div class="cs-lbl">Accessibility · Text-to-Speech · ARIA</div>
+
+      <!-- TTS orb -->
+      <div class="sr-orb-wrap" id="srOrbWrap">
+        <div class="sr-orb" id="srOrb" onclick="srToggle()">
+          <svg viewBox="0 0 32 32" fill="none" width="26" height="26">
+            <path d="M6 10h4l5-6v24l-5-6H6c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.9"/>
+            <path d="M22 8c2.8 2 4.5 5.3 4.5 9s-1.7 7-4.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M19 12c1.4 1.1 2.3 2.8 2.3 5s-.9 3.9-2.3 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+          <div class="sr-wave" id="srWave"></div>
+        </div>
+        <div class="sr-orb-label" id="srOrbLabel">TAP TO READ</div>
+      </div>
+
+      <!-- What to read selector -->
+      <div class="sr-selector">
+        <div class="cs-lbl" style="margin-bottom:8px;">Read aloud:</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label class="sr-option" onclick="srSelectOption(this,'dashboard-summary')">
+            <span class="sr-radio" id="sro-dashboard-summary"></span>
+            Dashboard Summary
+          </label>
+          <label class="sr-option" onclick="srSelectOption(this,'mood-score')">
+            <span class="sr-radio" id="sro-mood-score"></span>
+            Mood Score
+          </label>
+          <label class="sr-option" onclick="srSelectOption(this,'ai-insight')">
+            <span class="sr-radio" id="sro-ai-insight"></span>
+            AI Insight
+          </label>
+          <label class="sr-option" onclick="srSelectOption(this,'crisis-check')">
+            <span class="sr-radio" id="sro-crisis-check"></span>
+            Crisis Status
+          </label>
+          <label class="sr-option sr-option-active" onclick="srSelectOption(this,'full-page')">
+            <span class="sr-radio sr-radio-active" id="sro-full-page"></span>
+            Full Page Read
+          </label>
+        </div>
+      </div>
+
+      <!-- Speed & voice controls -->
+      <div class="sr-controls">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;width:44px;">Speed</span>
+          <input type="range" min="0.5" max="2" step="0.1" value="1" id="srSpeed" style="flex:1;accent-color:var(--neo);" oninput="document.getElementById('srSpeedV').textContent=this.value+'×'"/>
+          <span style="font-family:var(--fm);font-size:11px;color:var(--neo);width:32px;" id="srSpeedV">1×</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="va-btn va-btn-main" style="flex:1;font-size:12px;" onclick="srToggle()" id="srPlayBtn">▶ Read Now</button>
+          <button class="va-btn va-btn-stop" onclick="srStop()" id="srStopBtn" style="display:none;">⏹</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ VOICE-TO-VOICE AI CONVERSATION -->
+    <div class="card v2v-card" id="v2vCard">
+      <div class="card-shine"></div>
+      <div class="ct">🔄 Voice-to-Voice AI</div>
+      <div class="cs-lbl">Speak · AI replies aloud · Real-time loop</div>
+
+      <!-- Dual orb animation -->
+      <div class="v2v-orbs">
+        <div class="v2v-orb-set">
+          <div class="v2v-orb user-orb" id="userVOrb">
+            <svg viewBox="0 0 28 28" fill="none" width="22" height="22">
+              <circle cx="14" cy="10" r="5" fill="currentColor" opacity="0.8"/>
+              <path d="M4 26c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="v2v-label">YOU</div>
+          </div>
+
+          <div class="v2v-connector" id="v2vConnector">
+            <div class="v2v-signal s1"></div>
+            <div class="v2v-signal s2"></div>
+            <div class="v2v-signal s3"></div>
+          </div>
+
+          <div class="v2v-orb ai-orb-v2v" id="aiVOrb">
+            <svg viewBox="0 0 28 28" fill="none" width="22" height="22">
+              <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M14 8v3M14 17v3M8 14H5M23 14h-3M10 10l-2-2M20 20l-2-2M20 10l2-2M10 20l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="v2v-label">AI</div>
+          </div>
+        </div>
+
+        <!-- Phase indicator -->
+        <div class="v2v-phase" id="v2vPhase">Ready to connect</div>
+      </div>
+
+      <!-- Conversation log -->
+      <div class="v2v-log" id="v2vLog">
+        <div class="v2v-log-empty">Start a voice session to begin real-time conversation</div>
+      </div>
+
+      <!-- V2V controls -->
+      <div class="v2v-controls">
+        <button class="va-btn va-btn-v2v" id="v2vStartBtn" onclick="startV2V()">
+          🎙️ Begin Voice Session
+        </button>
+        <button class="va-btn va-btn-stop" id="v2vStopBtn" onclick="stopV2V()" style="display:none;">⏹ End Session</button>
+      </div>
+
+      <!-- Language + auto-send -->
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+        <select class="fi" id="v2vLang" style="flex:1;padding:7px 10px;font-size:11px;">
+          <option value="en-US">🇬🇧 English</option>
+          <option value="ta-IN">🇮🇳 Tamil</option>
+          <option value="hi-IN">🇮🇳 Hindi</option>
+          <option value="es-ES">🇪🇸 Spanish</option>
+          <option value="fr-FR">🇫🇷 French</option>
+          <option value="de-DE">🇩🇪 German</option>
+          <option value="zh-CN">🇨🇳 Chinese</option>
+          <option value="ar-SA">🇸🇦 Arabic</option>
+        </select>
+        <div style="display:flex;align-items:center;gap:7px;">
+          <button class="tog on" id="v2vAutoTog" onclick="this.classList.toggle('on')"></button>
+          <span style="font-family:var(--fm);font-size:9px;color:var(--t4);white-space:nowrap;">Auto-reply</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ═══ END VOICE HUB ═══ -->
+
+</div>
+
+<!-- ════════════════════════════
+  PAGE 2: AI EMOTION DETECTION
+════════════════════════════ -->
+<div class="page" id="p-emotion">
+  <div class="ph"><div class="ph-bc">Feature 1</div><h1>AI Emotion Detection</h1><p>Real-time multi-dimensional emotion analysis using NLP, behavioral pattern recognition and sentiment modeling.</p></div>
+  <div class="g g2" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">🎭 Mood Check-In</div><div class="cs-sub">Select & analyze current state</div>
+      <div class="mood-g">
+        <div class="mood-o" onclick="pickMood(this,'😁','Ecstatic',9.5)"><span class="mood-em">😁</span><span class="mood-nm">Ecstatic</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😊','Happy',8.0)"><span class="mood-em">😊</span><span class="mood-nm">Happy</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😐','Neutral',5.5)"><span class="mood-em">😐</span><span class="mood-nm">Neutral</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😔','Sad',3.5)"><span class="mood-em">😔</span><span class="mood-nm">Sad</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😰','Anxious',3.0)"><span class="mood-em">😰</span><span class="mood-nm">Anxious</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😡','Angry',2.5)"><span class="mood-em">😡</span><span class="mood-nm">Angry</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😴','Tired',4.0)"><span class="mood-em">😴</span><span class="mood-nm">Tired</span></div>
+        <div class="mood-o" onclick="pickMood(this,'🤗','Grateful',8.5)"><span class="mood-em">🤗</span><span class="mood-nm">Grateful</span></div>
+        <div class="mood-o" onclick="pickMood(this,'😤','Stressed',2.8)"><span class="mood-em">😤</span><span class="mood-nm">Stressed</span></div>
+        <div class="mood-o" onclick="pickMood(this,'🥰','Loved',9.0)"><span class="mood-em">🥰</span><span class="mood-nm">Loved</span></div>
+      </div>
+      <div class="fi-group"><label class="fi-label">Intensity <span id="intV" style="color:var(--neo);">7</span>/10</label><input type="range" min="1" max="10" value="7" id="intSlider" style="width:100%;accent-color:var(--neo);" oninput="document.getElementById('intV').textContent=this.value"/></div>
+      <div class="fi-group"><label class="fi-label">Notes (optional)</label><textarea class="fi" rows="3" id="moodNote" placeholder="What's on your mind?"></textarea></div>
+      <button class="btn btn-n btn-full" onclick="submitMood()"><span>Analyze & Log →</span></button>
+    </div>
+    <div>
+      <div class="card cp" style="margin-bottom:18px;"><div class="shine"></div>
+        <div class="ct">🧬 AI Detection Output</div><div class="cs-sub">Multi-model emotion scores</div>
+        <div style="margin-top:8px;" id="detectionOutput">
+          <div class="em-row"><span class="em-name">Primary: Joy</span><span class="em-pct">72%</span></div><div class="em-track"><div class="em-fill ef1" style="width:72%"></div></div>
+          <div class="em-row"><span class="em-name">Surprise</span><span class="em-pct">15%</span></div><div class="em-track"><div class="em-fill ef4" style="width:15%"></div></div>
+          <div class="em-row"><span class="em-name">Sadness</span><span class="em-pct">8%</span></div><div class="em-track"><div class="em-fill ef3" style="width:8%"></div></div>
+          <div class="em-row"><span class="em-name">Fear</span><span class="em-pct">5%</span></div><div class="em-track"><div class="em-fill ef5" style="width:5%"></div></div>
+        </div>
+        <div class="sep"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tn">😊 Positive</span><span class="tag tv">High Energy</span><span class="tag tf">Stable</span></div>
+      </div>
+      <div class="card cv"><div class="shine"></div>
+        <div class="ct">🏷️ Emotion Memory Tags</div><div class="cs-sub">AI-context labels</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;" id="memTags">
+          <span class="tag tn">Work Stress</span><span class="tag tv">Good Sleep</span><span class="tag tp">Social</span><span class="tag tg">Exercise</span><span class="tag tf">Family</span><span class="tag tn">Meditation</span>
+        </div>
+        <div class="sep"></div>
+        <div style="font-size:12px;color:var(--t3);">Last entry: <strong style="color:var(--neo);">2h ago</strong> · 😊 Happy · Score 7.8</div>
+        <div style="font-family:var(--fm);font-size:10px;color:var(--t4);margin-top:8px;">TOTAL ENTRIES THIS MONTH: 23 · ACCURACY: 94.2%</div>
+      </div>
+    </div>
+  </div>
+  <!-- Radar chart for full emotion breakdown -->
+  <div class="card cf"><div class="shine"></div>
+    <div class="ct">🔬 Full Emotion Spectrum Analysis</div><div class="cs-sub">8-dimension emotional state · Updated per session</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+      <div class="cw" style="height:280px;"><canvas id="emotionRadar"></canvas></div>
+      <div style="padding-top:8px;">
+        <div style="font-size:13px;color:var(--t2);line-height:1.8;margin-bottom:14px;">AI Interpretation: <strong style="color:var(--neo);">Positive Emotional State</strong><br>Dominant emotions indicate a <strong style="color:var(--volt);">high-functioning</strong> mental state with minimal anxiety markers. Suggest maintaining current wellness routines.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="padding:10px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);text-align:center;"><div style="font-family:var(--fm);font-size:18px;font-weight:500;color:var(--volt);">94%</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;margin-top:3px;">Accuracy</div></div>
+          <div style="padding:10px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);text-align:center;"><div style="font-family:var(--fm);font-size:18px;font-weight:500;color:var(--neo);">8</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;margin-top:3px;">Dimensions</div></div>
+          <div style="padding:10px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);text-align:center;"><div style="font-family:var(--fm);font-size:18px;font-weight:500;color:var(--frost);">NLP</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;margin-top:3px;">Model</div></div>
+          <div style="padding:10px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);text-align:center;"><div style="font-family:var(--fm);font-size:18px;font-weight:500;color:var(--plasma2);">RT</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;margin-top:3px;">Real-Time</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 3: MOOD PREDICTION AI
+════════════════════════════ -->
+<div class="page" id="p-prediction">
+  <div class="ph"><div class="ph-bc">Feature 2</div><h1>Mood Prediction AI</h1><p>Predictive emotional modeling using historical data, behavioral signals and ML pattern recognition.</p></div>
+  <div class="g g3" style="margin-bottom:18px;">
+    <div class="card cn" style="text-align:center;"><div class="shine"></div>
+      <div class="ct" style="justify-content:center;">🔮 Tomorrow</div><div class="cs-sub" style="text-align:center;">Next 24h forecast</div>
+      <div style="padding:20px 0;"><div style="font-size:64px;margin-bottom:8px;">😊</div><div style="font-family:var(--fd);font-size:24px;font-weight:600;color:var(--volt);">Happy</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);margin-top:6px;letter-spacing:1px;">84% CONFIDENCE</div></div>
+      <div class="sep"></div><div style="font-size:12px;color:var(--t3);">Based on 14-day behavioral history</div>
+    </div>
+    <div class="card cp" style="text-align:center;"><div class="shine"></div>
+      <div class="ct" style="justify-content:center;">📅 This Week</div><div class="cs-sub" style="text-align:center;">7-day forecast</div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Mon</span><span style="font-size:18px;">😊</span><span style="font-family:var(--fm);font-size:11px;color:var(--volt);">8.1</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Tue</span><span style="font-size:18px;">😐</span><span style="font-family:var(--fm);font-size:11px;color:var(--solar);">5.8</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Wed</span><span style="font-size:18px;">😊</span><span style="font-family:var(--fm);font-size:11px;color:var(--volt);">7.5</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Thu</span><span style="font-size:18px;">🤗</span><span style="font-family:var(--fm);font-size:11px;color:var(--neo);">8.8</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;"><span style="font-size:12px;color:var(--t3);">Fri</span><span style="font-size:18px;">😊</span><span style="font-family:var(--fm);font-size:11px;color:var(--volt);">8.2</span></div>
+      </div>
+    </div>
+    <div class="card cv"><div class="shine"></div>
+      <div class="ct">📊 Model Metrics</div><div class="cs-sub">Prediction performance</div>
+      <div style="margin-top:8px;">
+        <div class="pb-row"><span>Model Accuracy</span><span style="color:var(--volt);">91.4%</span></div><div class="pb-track"><div class="pb-fill" style="width:91%;background:linear-gradient(90deg,var(--volt),var(--neo));"></div></div>
+        <div class="pb-row"><span>Data Coverage</span><span style="color:var(--neo);">87.2%</span></div><div class="pb-track"><div class="pb-fill" style="width:87%;background:linear-gradient(90deg,var(--neo),var(--frost));"></div></div>
+        <div class="pb-row"><span>Confidence Score</span><span style="color:var(--plasma2);">84.0%</span></div><div class="pb-track"><div class="pb-fill" style="width:84%;background:linear-gradient(90deg,var(--plasma2),var(--frost));"></div></div>
+        <div class="pb-row"><span>Pattern Match</span><span style="color:var(--solar);">78.6%</span></div><div class="pb-track" style="margin-bottom:0;"><div class="pb-fill" style="width:79%;background:linear-gradient(90deg,var(--solar),var(--volt));"></div></div>
+      </div>
+      <div class="sep"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="tag tn">LSTM Model</span><span class="tag tp">14-day window</span><span class="tag tv">Real-time</span></div>
+    </div>
+  </div>
+  <div class="card cf"><div class="shine"></div>
+    <div class="ct">📈 30-Day Prediction vs Actual</div><div class="cs-sub">Model accuracy over time</div>
+    <div class="cw"><canvas id="predChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 4: EMOTION MEMORY SYSTEM
+════════════════════════════ -->
+<div class="page" id="p-memory">
+  <div class="ph"><div class="ph-bc">Feature 3</div><h1>Emotion Memory System</h1><p>Persistent AI memory that learns your emotional patterns, triggers, and progress over time.</p></div>
+  <div class="g g2">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">🧠 Memory Timeline</div><div class="cs-sub">AI-stored emotional context</div>
+      <div class="tl" style="margin-top:8px;" id="memTimeline">
+        <div class="tl-item"><div class="tl-date">Mar 13, 2026 · 08:42 AM</div><div class="tl-txt">😊 Happy (8.1) — Good sleep, social activity</div></div>
+        <div class="tl-item"><div class="tl-date">Mar 12, 2026 · 09:15 AM</div><div class="tl-txt">😐 Neutral (5.5) — Work deadline pressure detected</div></div>
+        <div class="tl-item"><div class="tl-date">Mar 11, 2026 · 07:30 AM</div><div class="tl-txt">😁 Ecstatic (9.2) — Project milestone achieved</div></div>
+        <div class="tl-item"><div class="tl-date">Mar 10, 2026 · 10:00 AM</div><div class="tl-txt">😔 Sad (3.8) — Stress trigger: deadline approaching</div></div>
+        <div class="tl-item"><div class="tl-date">Mar 9, 2026 · 08:00 AM</div><div class="tl-txt">🤗 Grateful (7.9) — Family time, rest day</div></div>
+        <div class="tl-item"><div class="tl-date">Mar 8, 2026 · 09:30 AM</div><div class="tl-txt">😊 Happy (7.5) — Regular workout, good energy</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card cp" style="margin-bottom:18px;"><div class="shine"></div>
+        <div class="ct">🔍 AI Pattern Recognition</div><div class="cs-sub">Discovered emotional patterns</div>
+        <div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--pulse);box-shadow:0 0 6px var(--pulse);"></div><div><div class="mem-txt"><strong style="color:var(--t1);">Monday Anxiety Spike</strong> — Detected 3 weeks in a row. Correlates with upcoming work week.</div><div class="mem-date">Pattern confidence: 87%</div></div></div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--volt);box-shadow:0 0 6px var(--volt);"></div><div><div class="mem-txt"><strong style="color:var(--t1);">Post-Exercise Mood Boost</strong> — Mood score increases by avg +1.8 on exercise days.</div><div class="mem-date">Pattern confidence: 94%</div></div></div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--solar);box-shadow:0 0 6px var(--solar);"></div><div><div class="mem-txt"><strong style="color:var(--t1);">Social Interaction Lifts Mood</strong> — Family/friend interactions correlate with +2.1 score.</div><div class="mem-date">Pattern confidence: 91%</div></div></div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--frost);box-shadow:0 0 6px var(--frost);"></div><div><div class="mem-txt"><strong style="color:var(--t1);">Sleep Quality Correlation</strong> — 7+ hrs sleep consistently yields 8+ mood score.</div><div class="mem-date">Pattern confidence: 96%</div></div></div>
+        </div>
+      </div>
+      <div class="card cv"><div class="shine"></div>
+        <div class="ct">💾 Memory Stats</div><div class="cs-sub">Storage metrics</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;">
+          <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);"><div style="font-family:var(--fd);font-size:22px;font-weight:600;color:var(--neo);">247</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">Entries</div></div>
+          <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);"><div style="font-family:var(--fd);font-size:22px;font-weight:600;color:var(--plasma2);">12</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">Patterns</div></div>
+          <div style="text-align:center;padding:12px 8px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);"><div style="font-family:var(--fd);font-size:22px;font-weight:600;color:var(--volt);">94%</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:4px;">Accuracy</div></div>
+        </div>
+        <div class="sep"></div>
+        <button class="btn btn-n btn-full" onclick="toast('success','Memory export started · JSON format')"><span>Export Memory Data</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 5: AI THERAPIST CHATBOT
+════════════════════════════ -->
+<div class="page" id="p-chat">
+  <div class="ph"><div class="ph-bc">Feature 7</div><h1>AI Therapist Chatbot</h1><p>Advanced conversational AI with emotional awareness, crisis detection, and multi-language support.</p></div>
+  <div class="g g2">
+    <div>
+      <div class="chat-box">
+        <div class="chat-hd">
+          <div class="ai-globe">🧠</div>
+          <div><div class="ai-nm">CareLoop Therapist</div><div class="ai-st">Online · Analyzing</div></div>
+          <select class="lang-pick" id="langPick" onchange="changeLang(this.value)">
+            <option value="en">🇬🇧 EN</option><option value="ta">🇮🇳 TA</option><option value="hi">🇮🇳 HI</option>
+            <option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option><option value="de">🇩🇪 DE</option>
+            <option value="zh">🇨🇳 ZH</option><option value="ar">🇸🇦 AR</option>
+          </select>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-foot">
+          <button class="mic-b" id="micBtn" onclick="toggleMic()">🎤</button>
+          <textarea class="chat-ta" id="chatIn" rows="1" placeholder="Type or use voice..." onkeydown="ckEnter(event)" oninput="autoH(this)"></textarea>
+          <button class="send-b" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+      <div class="qp-wrap">
+        <div class="qp" onclick="qSend('I feel anxious today')">😰 Anxious</div>
+        <div class="qp" onclick="qSend('I need motivation')">💪 Motivation</div>
+        <div class="qp" onclick="qSend('I cannot sleep')">😴 Sleep</div>
+        <div class="qp" onclick="qSend('I feel overwhelmed')">🤯 Overwhelmed</div>
+        <div class="qp" onclick="qSend('I feel depressed')">😔 Depressed</div>
+        <div class="qp" onclick="qSend('Help me breathe')">🌬️ Breathing</div>
+      </div>
+    </div>
+    <div>
+      <div class="card cp" style="margin-bottom:18px;"><div class="shine"></div>
+        <div class="ct">🧠 Conversation Memory</div><div class="cs-sub">AI-retained context history</div>
+        <div id="convMem">
+          <div class="mem-item"><div class="mem-dot" style="background:var(--neo);box-shadow:0 0 6px rgba(0,245,212,0.5);"></div><div><div class="mem-txt">Work stress + deadline pressure discussed</div><div class="mem-date">Mar 10</div></div></div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--plasma2);box-shadow:0 0 6px rgba(167,139,250,0.5);"></div><div><div class="mem-txt">Sleep disruption — breathing exercises recommended</div><div class="mem-date">Mar 8</div></div></div>
+          <div class="mem-item"><div class="mem-dot" style="background:var(--volt);box-shadow:0 0 6px rgba(200,255,87,0.5);"></div><div><div class="mem-txt">Project milestone celebration — high positive mood</div><div class="mem-date">Mar 5</div></div></div>
+        </div>
+        <div class="sep"></div>
+        <button class="btn btn-p" style="width:100%;padding:10px;" onclick="clearMemory()">Clear Memory</button>
+      </div>
+      <div class="card cv"><div class="shine"></div>
+        <div class="ct">🌍 Multi-Language Support</div><div class="cs-sub">8 languages supported</div>
+        <div class="lpills">
+          <div class="lpill on" onclick="setLang(this,'en')">English</div>
+          <div class="lpill" onclick="setLang(this,'ta')">தமிழ்</div>
+          <div class="lpill" onclick="setLang(this,'hi')">हिंदी</div>
+          <div class="lpill" onclick="setLang(this,'es')">Español</div>
+          <div class="lpill" onclick="setLang(this,'fr')">Français</div>
+          <div class="lpill" onclick="setLang(this,'ar')">العربية</div>
+          <div class="lpill" onclick="setLang(this,'zh')">中文</div>
+          <div class="lpill" onclick="setLang(this,'de')">Deutsch</div>
+        </div>
+        <div class="sep"></div>
+        <div style="font-family:var(--fm);font-size:10px;color:var(--t4);text-transform:uppercase;letter-spacing:1px;">Session stats</div>
+        <div style="display:flex;gap:12px;margin-top:10px;">
+          <div style="flex:1;text-align:center;"><div style="font-family:var(--fd);font-size:20px;font-weight:600;color:var(--neo);" id="msgCount">1</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;">Messages</div></div>
+          <div style="flex:1;text-align:center;"><div style="font-family:var(--fd);font-size:20px;font-weight:600;color:var(--plasma2);">38</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;">Sessions</div></div>
+          <div style="flex:1;text-align:center;"><div style="font-family:var(--fd);font-size:20px;font-weight:600;color:var(--frost);">8</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px;">Languages</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 6: VOICE CONVERSATION AI
+════════════════════════════ -->
+<div class="page" id="p-voice">
+  <div class="ph"><div class="ph-bc">Feature 8</div><h1>Voice Conversation AI</h1><p>Speech-to-text powered therapy sessions with real-time transcription and emotion analysis.</p></div>
+  <div class="g g2">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">🎤 Voice Interface</div><div class="cs-sub">Tap to speak with CareLoop AI</div>
+      <div style="display:flex;flex-direction:column;align-items:center;padding:32px 16px;gap:20px;">
+        <!-- Animated voice visualizer -->
+        <div style="position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;">
+          <div id="voiceWaves" style="position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:-20px;border-radius:50%;border:1px solid rgba(0,245,212,0.15);animation:vw1 2s ease-in-out infinite;"></div>
+            <div style="position:absolute;inset:-35px;border-radius:50%;border:1px solid rgba(0,245,212,0.1);animation:vw1 2s ease-in-out infinite 0.5s;"></div>
+            <div style="position:absolute;inset:-50px;border-radius:50%;border:1px solid rgba(0,245,212,0.06);animation:vw1 2s ease-in-out infinite 1s;"></div>
+          </div>
+          <div id="voiceBtn" style="width:110px;height:110px;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,245,212,0.2),rgba(72,202,228,0.15),rgba(0,245,212,0.1));border:2px solid var(--neo);display:flex;align-items:center;justify-content:center;font-size:44px;cursor:pointer;transition:var(--tr);box-shadow:0 0 30px rgba(0,245,212,0.2);" onclick="toggleVoiceBtn()">🎤</div>
+        </div>
+        <div id="voiceStatus" style="font-family:var(--fm);font-size:12px;color:var(--t3);letter-spacing:1px;text-transform:uppercase;">TAP TO SPEAK</div>
+        <div id="voiceTranscript" style="min-height:60px;padding:14px;background:rgba(255,255,255,0.02);border:1px solid var(--b0);border-radius:var(--r3);font-size:13px;color:var(--t2);line-height:1.65;width:100%;text-align:center;font-style:italic;">Voice transcript will appear here...</div>
+      </div>
+      <div class="sep"></div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <span class="tag tn">Speech-to-Text</span><span class="tag tf">Real-time</span><span class="tag tv">8 Languages</span>
+      </div>
+    </div>
+    <div>
+      <div class="card cp" style="margin-bottom:18px;"><div class="shine"></div>
+        <div class="ct">📊 Voice Analysis</div><div class="cs-sub">Audio emotion detection</div>
+        <div style="margin-top:8px;">
+          <div class="em-row"><span class="em-name">Tone: Calm</span><span class="em-pct">68%</span></div><div class="em-track"><div class="em-fill ef2" style="width:68%"></div></div>
+          <div class="em-row"><span class="em-name">Stress Level</span><span class="em-pct">22%</span></div><div class="em-track"><div class="em-fill ef3" style="width:22%"></div></div>
+          <div class="em-row"><span class="em-name">Confidence</span><span class="em-pct">75%</span></div><div class="em-track"><div class="em-fill ef4" style="width:75%"></div></div>
+          <div class="em-row"><span class="em-name">Energy</span><span class="em-pct">55%</span></div><div class="em-track"><div class="em-fill ef1" style="width:55%"></div></div>
+        </div>
+        <div class="sep"></div>
+        <div style="font-family:var(--fm);font-size:10px;color:var(--t4);">SUPPORTED: Chrome, Edge, Safari · Requires microphone permission</div>
+      </div>
+      <div class="card cv"><div class="shine"></div>
+        <div class="ct">🗣️ Voice Sessions History</div><div class="cs-sub">Recent voice conversations</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Mar 13 · Morning check-in</span><span class="tag tv">3:24</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Mar 12 · Evening session</span><span class="tag tn">7:45</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Mar 10 · Stress relief</span><span class="tag tp">5:12</span></div>
+          <div style="display:flex;justify-content:space-between;padding:9px 0;"><span style="font-size:12px;color:var(--t3);">Mar 8 · Weekly review</span><span class="tag tf">12:30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 7: MENTAL HEALTH ANALYTICS
+════════════════════════════ -->
+<div class="page" id="p-analytics">
+  <div class="ph"><div class="ph-bc">Feature 4</div><h1>Mental Health Analytics</h1><p>Comprehensive data-driven insights powered by AI pattern recognition and statistical modeling.</p></div>
+  <div class="g g4" style="margin-bottom:18px;">
+    <div class="card cn stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Avg Mood</span><div class="stat-ico si-n">📊</div></div><div class="stat-val">7.4</div><div class="delta up">↑ +0.8 vs last month</div></div>
+    <div class="card cp stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Sessions/Week</span><div class="stat-ico si-p">💬</div></div><div class="stat-val">5.2</div><div class="delta up">↑ Active engagement</div></div>
+    <div class="card cv stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Wellness Score</span><div class="stat-ico si-v">🏆</div></div><div class="stat-val">A+</div><div class="delta up">↑ 92 / 100</div></div>
+    <div class="card cg stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Streak Record</span><div class="stat-ico si-g">🔥</div></div><div class="stat-val">21</div><div class="delta up">↑ Personal best</div></div>
+  </div>
+  <div class="g g2" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div><div class="ct">📈 Weekly Trend</div><div class="cs-sub">Mood scores · 7-day</div><div class="cw"><canvas id="analyticsBar"></canvas></div></div>
+    <div class="card cp"><div class="shine"></div><div class="ct">🥧 Emotion Distribution</div><div class="cs-sub">30-day breakdown</div><div class="cw"><canvas id="analyticsPie"></canvas></div></div>
+  </div>
+  <div class="g g3">
+    <div class="card cf"><div class="shine"></div>
+      <div class="ct">📅 Monthly Heatmap</div><div class="cs-sub">Daily mood intensity</div>
+      <div id="heatmap" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font-family:var(--fm);font-size:9px;color:var(--t4);"><span>Low</span><span>High</span></div>
+    </div>
+    <div class="card cv"><div class="shine"></div>
+      <div class="ct">⏰ Peak Mood Hours</div><div class="cs-sub">Best performance window</div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">6–9 AM</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:60px;height:4px;background:var(--b0);border-radius:2px;overflow:hidden;"><div style="height:4px;width:55%;background:var(--solar);"></div></div><span style="font-family:var(--fm);font-size:10px;color:var(--solar);">6.8</span></div></div>
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">9–12 PM</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:60px;height:4px;background:var(--b0);border-radius:2px;overflow:hidden;"><div style="height:4px;width:90%;background:var(--neo);"></div></div><span style="font-family:var(--fm);font-size:10px;color:var(--neo);">8.9</span></div></div>
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">12–3 PM</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:60px;height:4px;background:var(--b0);border-radius:2px;overflow:hidden;"><div style="height:4px;width:70%;background:var(--volt);"></div></div><span style="font-family:var(--fm);font-size:10px;color:var(--volt);">7.3</span></div></div>
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">3–6 PM</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:60px;height:4px;background:var(--b0);border-radius:2px;overflow:hidden;"><div style="height:4px;width:60%;background:var(--frost);"></div></div><span style="font-family:var(--fm);font-size:10px;color:var(--frost);">6.5</span></div></div>
+        <div style="display:flex;justify-content:space-between;padding:9px 0;"><span style="font-size:12px;color:var(--t3);">6–9 PM</span><div style="display:flex;align-items:center;gap:6px;"><div style="width:60px;height:4px;background:var(--b0);border-radius:2px;overflow:hidden;"><div style="height:4px;width:75%;background:var(--plasma2);"></div></div><span style="font-family:var(--fm);font-size:10px;color:var(--plasma2);">7.8</span></div></div>
+      </div>
+    </div>
+    <div class="card cs"><div class="shine"></div>
+      <div class="ct">🔮 AI Recommendations</div><div class="cs-sub">Data-driven actions</div>
+      <div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--b0);"><div style="font-size:13px;font-weight:600;margin-bottom:4px;">🧘 Morning Meditation</div><div style="font-size:11px;color:var(--t3);">Could improve baseline mood by +0.8 pts</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--b0);"><div style="font-size:13px;font-weight:600;margin-bottom:4px;">🏃 3× Weekly Exercise</div><div style="font-size:11px;color:var(--t3);">Highest ROI activity · +1.2 pts average</div></div>
+        <div style="padding:10px 0;border-bottom:1px solid var(--b0);"><div style="font-size:13px;font-weight:600;margin-bottom:4px;">📓 Evening Journal</div><div style="font-size:11px;color:var(--t3);">34% better next-day scores</div></div>
+        <div style="padding:10px 0;"><div style="font-size:13px;font-weight:600;margin-bottom:4px;">👥 Social Scheduling</div><div style="font-size:11px;color:var(--t3);">Add Sunday social activity vs isolation</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 8: DEPRESSION RISK SCORE
+════════════════════════════ -->
+<div class="page" id="p-depression">
+  <div class="ph"><div class="ph-bc">Feature 5</div><h1>Depression Risk Score</h1><p>AI-powered PHQ-9 based assessment with continuous monitoring and trend analysis.</p></div>
+  <div class="g g3" style="margin-bottom:18px;">
+    <div class="card cn" style="text-align:center;"><div class="shine"></div>
+      <div class="ct" style="justify-content:center;">🛡️ Current Risk Score</div>
+      <div style="padding:20px 0;">
+        <div style="position:relative;width:160px;height:80px;margin:0 auto 10px;">
+          <svg viewBox="0 0 160 80" style="width:160px;height:80px;">
+            <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c8ff57"/><stop offset="40%" stop-color="#ffbe0b"/><stop offset="100%" stop-color="#ff4d6d"/></linearGradient></defs>
+            <path d="M 8 78 A 70 70 0 0 1 152 78" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 8 78 A 70 70 0 0 1 152 78" fill="none" stroke="url(#rg2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="154"/>
+          </svg>
+          <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:30px;font-weight:600;color:var(--volt2);">30%</div>
+        </div>
+        <div style="font-family:var(--fm);font-size:10px;color:var(--volt2);text-transform:uppercase;letter-spacing:2px;">LOW RISK</div>
+      </div>
+      <div class="sep"></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;"><span style="color:var(--volt);">0–30</span><span style="color:var(--solar);">30–60</span><span style="color:var(--pulse);">60–100</span></div>
+      <div style="display:flex;justify-content:space-between;font-family:var(--fm);font-size:9px;color:var(--t4);"><span>Low</span><span>Med</span><span>High</span></div>
+    </div>
+    <div class="card cp"><div class="shine"></div>
+      <div class="ct">📊 PHQ-9 Assessment</div><div class="cs-sub">Standardized screening</div>
+      <div style="margin-top:8px;">
+        <div class="pb-row"><span>Little interest / pleasure</span><span style="color:var(--volt);">Mild (1)</span></div><div class="pb-track"><div class="pb-fill" style="width:15%;background:var(--volt);"></div></div>
+        <div class="pb-row"><span>Feeling down / depressed</span><span style="color:var(--volt);">None (0)</span></div><div class="pb-track"><div class="pb-fill" style="width:5%;background:var(--volt);"></div></div>
+        <div class="pb-row"><span>Sleep trouble</span><span style="color:var(--solar);">Moderate (2)</span></div><div class="pb-track"><div class="pb-fill" style="width:35%;background:var(--solar);"></div></div>
+        <div class="pb-row"><span>Feeling tired</span><span style="color:var(--solar);">Several (2)</span></div><div class="pb-track"><div class="pb-fill" style="width:30%;background:var(--solar);"></div></div>
+        <div class="pb-row"><span>Concentration issues</span><span style="color:var(--volt);">Mild (1)</span></div><div class="pb-track" style="margin-bottom:0;"><div class="pb-fill" style="width:15%;background:var(--volt);"></div></div>
+      </div>
+      <div class="sep"></div>
+      <div style="display:flex;justify-content:space-between;"><span style="font-family:var(--fm);font-size:11px;color:var(--t3);">Total PHQ-9 Score</span><span style="font-family:var(--fd);font-size:18px;font-weight:600;color:var(--volt);">6 / 27</span></div>
+    </div>
+    <div class="card cv"><div class="shine"></div>
+      <div class="ct">📈 Risk Trend</div><div class="cs-sub">30-day score history</div>
+      <div class="cw"><canvas id="riskTrend"></canvas></div>
+    </div>
+  </div>
+  <div class="card cf"><div class="shine"></div>
+    <div class="ct">🤖 AI Clinical Notes</div><div class="cs-sub">Pattern-based assessment · Not a medical diagnosis</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
+      <div style="padding:14px;background:rgba(200,255,87,0.04);border:1px solid rgba(200,255,87,0.15);border-radius:var(--r3);"><div style="font-size:13px;font-weight:600;color:var(--volt);margin-bottom:8px;">✓ Positive Indicators</div><ul style="list-style:none;display:flex;flex-direction:column;gap:6px;"><li style="font-size:12px;color:var(--t3);">• Consistent check-in streak maintained</li><li style="font-size:12px;color:var(--t3);">• Social interactions trending positive</li><li style="font-size:12px;color:var(--t3);">• Exercise days show mood improvement</li><li style="font-size:12px;color:var(--t3);">• Crisis events: 0 this month</li></ul></div>
+      <div style="padding:14px;background:rgba(255,190,11,0.04);border:1px solid rgba(255,190,11,0.15);border-radius:var(--r3);"><div style="font-size:13px;font-weight:600;color:var(--solar);margin-bottom:8px;">⚠ Watch Points</div><ul style="list-style:none;display:flex;flex-direction:column;gap:6px;"><li style="font-size:12px;color:var(--t3);">• Sleep quality inconsistent mid-week</li><li style="font-size:12px;color:var(--t3);">• Monday anxiety pattern detected</li><li style="font-size:12px;color:var(--t3);">• Stress level elevated on Wednesdays</li><li style="font-size:12px;color:var(--t3);">• Social isolation on weekends noted</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 9: CRISIS DETECTION
+════════════════════════════ -->
+<div class="page" id="p-crisis">
+  <div class="ph"><div class="ph-bc">Feature 6</div><h1>Crisis Detection System</h1><p>Real-time AI monitoring for distress signals, risk escalation, and emergency resource deployment.</p></div>
+  <div class="g g4" style="margin-bottom:18px;">
+    <div class="card cn stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">System Status</span><div class="stat-ico si-v">🟢</div></div><div class="stat-val" style="font-size:22px;padding-top:8px;">Active</div><div class="delta up">↑ Monitoring 24/7</div></div>
+    <div class="card cv stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">This Month</span><div class="stat-ico si-v">🛡️</div></div><div class="stat-val">0</div><div class="delta up">↑ Crisis events</div></div>
+    <div class="card cp stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Detection Rate</span><div class="stat-ico si-p">🎯</div></div><div class="stat-val">99%</div><div class="delta up">↑ Accuracy</div></div>
+    <div class="card cs stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Response Time</span><div class="stat-ico si-f">⚡</div></div><div class="stat-val">~2s</div><div class="delta up">↑ Average</div></div>
+  </div>
+  <div class="g g2" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">🚨 Crisis Trigger Keywords</div><div class="cs-sub">AI-monitored signal words</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+        <span class="tag ts">suicide</span><span class="tag ts">hopeless</span><span class="tag ts">end my life</span><span class="tag ts">can't go on</span><span class="tag ts">hurt myself</span><span class="tag tg">harm</span><span class="tag tg">worthless</span><span class="tag tf">lonely</span><span class="tag tf">give up</span><span class="tag tp">overwhelmed</span><span class="tag tp">no way out</span>
+      </div>
+      <div class="sep"></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.75;">When detected, the system: <strong style="color:var(--neo);">(1)</strong> shows crisis banner, <strong style="color:var(--neo);">(2)</strong> alerts emergency contacts, <strong style="color:var(--neo);">(3)</strong> displays helpline, <strong style="color:var(--neo);">(4)</strong> logs event, <strong style="color:var(--neo);">(5)</strong> escalates to admin.</div>
+    </div>
+    <div class="card cp"><div class="shine"></div>
+      <div class="ct">📞 Emergency Resources</div><div class="cs-sub">Instant access helplines</div>
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,77,109,0.05);border:1px solid rgba(255,77,109,0.15);border-radius:var(--r3);margin-bottom:9px;">
+          <span style="font-size:20px;">🆘</span>
+          <div><div style="font-size:13px;font-weight:600;">iCall (India)</div><div style="font-family:var(--fm);font-size:11px;color:var(--neo);">9152987821</div></div>
+          <button class="btn btn-p" style="margin-left:auto;padding:7px 14px;font-size:11px;" onclick="toast('info','Connecting... 9152987821')">Call</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,77,109,0.05);border:1px solid rgba(255,77,109,0.15);border-radius:var(--r3);margin-bottom:9px;">
+          <span style="font-size:20px;">🇺🇸</span>
+          <div><div style="font-size:13px;font-weight:600;">988 Lifeline (US)</div><div style="font-family:var(--fm);font-size:11px;color:var(--neo);">988</div></div>
+          <button class="btn btn-p" style="margin-left:auto;padding:7px 14px;font-size:11px;" onclick="toast('info','Connecting... 988')">Call</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,77,109,0.05);border:1px solid rgba(255,77,109,0.15);border-radius:var(--r3);">
+          <span style="font-size:20px;">💬</span>
+          <div><div style="font-size:13px;font-weight:600;">Crisis Text Line</div><div style="font-family:var(--fm);font-size:11px;color:var(--neo);">Text HOME to 741741</div></div>
+          <button class="btn btn-p" style="margin-left:auto;padding:7px 14px;font-size:11px;" onclick="toast('info','Text HOME to 741741')">Text</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card cv"><div class="shine"></div>
+    <div class="ct">⚙️ Crisis Settings</div><div class="cs-sub">Detection thresholds & alerts</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
+      <div style="padding:13px 0;border-bottom:1px solid var(--b0);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:500;">Keyword Detection</div><div style="font-size:11px;color:var(--t4);margin-top:2px;">Scan messages in real-time</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+      <div style="padding:13px 0;border-bottom:1px solid var(--b0);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:500;">Low Mood Threshold</div><div style="font-size:11px;color:var(--t4);margin-top:2px;">Alert when mood ≤ 2</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+      <div style="padding:13px 0;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:500;">Admin Escalation</div><div style="font-size:11px;color:var(--t4);margin-top:2px;">Notify admin on crisis</div></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div>
+      <div style="padding:13px 0;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:500;">Emergency Contacts</div><div style="font-size:11px;color:var(--t4);margin-top:2px;">Auto-notify trusted person</div></div><button class="tog" onclick="this.classList.toggle('on')"></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 10: EMOTION TIMELINE GRAPH
+════════════════════════════ -->
+<div class="page" id="p-timeline">
+  <div class="ph"><div class="ph-bc">Feature 9</div><h1>Emotion Timeline Graph</h1><p>Complete historical visualization of your emotional journey with trend analysis and annotations.</p></div>
+  <div class="g g2" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">📅 Monthly Timeline</div><div class="cs-sub">March 2026 · Emotion graph</div>
+      <div class="cw"><canvas id="tlChart"></canvas></div>
+    </div>
+    <div class="card cp"><div class="shine"></div>
+      <div class="ct">📊 Multi-Emotion Timeline</div><div class="cs-sub">Overlaid emotional dimensions</div>
+      <div class="cw"><canvas id="tlMulti"></canvas></div>
+    </div>
+  </div>
+  <div class="g g2">
+    <div class="card cf"><div class="shine"></div>
+      <div class="ct">🕐 Event History</div><div class="cs-sub">Annotated emotional records</div>
+      <div class="tl" style="max-height:350px;overflow-y:auto;margin-top:8px;">
+        <div class="tl-item"><div class="tl-date">Mar 13 · 08:42 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">😊</span><div><div class="tl-txt">Happy (8.1) — Good sleep, social</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Sleep · Social · Morning</div></div></div></div>
+        <div class="tl-item"><div class="tl-date">Mar 12 · 09:15 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">😐</span><div><div class="tl-txt">Neutral (5.5) — Work deadline</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Work · Stress</div></div></div></div>
+        <div class="tl-item"><div class="tl-date">Mar 11 · 07:30 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">😁</span><div><div class="tl-txt">Ecstatic (9.2) — Project milestone</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Achievement · Work</div></div></div></div>
+        <div class="tl-item"><div class="tl-date">Mar 10 · 10:00 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">😔</span><div><div class="tl-txt">Sad (3.8) — Deadline pressure</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Stress · Fatigue</div></div></div></div>
+        <div class="tl-item"><div class="tl-date">Mar 9 · 08:00 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">🤗</span><div><div class="tl-txt">Grateful (7.9) — Family time</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Family · Rest</div></div></div></div>
+        <div class="tl-item"><div class="tl-date">Mar 8 · 09:30 AM</div><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">😊</span><div><div class="tl-txt">Happy (7.5) — Exercise day</div><div style="font-family:var(--fm);font-size:9px;color:var(--t4);margin-top:2px;">Tags: Exercise · Energy</div></div></div></div>
+      </div>
+    </div>
+    <div class="card cv"><div class="shine"></div>
+      <div class="ct">📉 Statistical Analysis</div><div class="cs-sub">March 2026 summary</div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b0);"><span style="color:var(--t3);font-size:12px;">Average Score</span><span style="font-family:var(--fd);font-size:18px;font-weight:600;color:var(--neo);">7.4</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b0);"><span style="color:var(--t3);font-size:12px;">Highest Score</span><span style="font-family:var(--fd);font-size:18px;font-weight:600;color:var(--volt);">9.2</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b0);"><span style="color:var(--t3);font-size:12px;">Lowest Score</span><span style="font-family:var(--fd);font-size:18px;font-weight:600;color:var(--pulse2);">2.1</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b0);"><span style="color:var(--t3);font-size:12px;">Std Deviation</span><span style="font-family:var(--fd);font-size:18px;font-weight:600;color:var(--plasma2);">1.82</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--b0);"><span style="color:var(--t3);font-size:12px;">Trend</span><span class="tag tv">↑ Improving</span></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;"><span style="color:var(--t3);font-size:12px;">Dominant Emotion</span><span class="tag tn">😊 Happy</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 11: LOGGING SYSTEM
+════════════════════════════ -->
+<div class="page" id="p-logging">
+  <div class="ph"><div class="ph-bc">Feature 12</div><h1>Logging System</h1><p>Comprehensive activity logs with severity levels, event categorization, and searchable history.</p></div>
+  <div class="g g4" style="margin-bottom:18px;">
+    <div class="card cn stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Total Logs</span><div class="stat-ico si-n">📋</div></div><div class="stat-val">1,284</div><div class="delta up">↑ 47 today</div></div>
+    <div class="card cv stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Errors</span><div class="stat-ico si-v">⚠️</div></div><div class="stat-val">2</div><div class="delta up">↓ Low count</div></div>
+    <div class="card cp stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Warnings</span><div class="stat-ico si-p">⚡</div></div><div class="stat-val">14</div><div class="delta dn">↑ 3 new</div></div>
+    <div class="card cg stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Uptime</span><div class="stat-ico si-g">🟢</div></div><div class="stat-val">99.9%</div><div class="delta up">↑ Excellent</div></div>
+  </div>
+  <div class="card"><div class="shine"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div><div class="ct">📋 System Logs</div><div class="cs-sub">Real-time activity stream</div></div>
+      <div style="display:flex;gap:8px;">
+        <span class="tag tn" style="cursor:pointer;" onclick="filterLogs('all')">All</span>
+        <span class="tag tv" style="cursor:pointer;" onclick="filterLogs('ok')">INFO</span>
+        <span class="tag tg" style="cursor:pointer;" onclick="filterLogs('warn')">WARN</span>
+        <span class="tag ts" style="cursor:pointer;" onclick="filterLogs('err')">ERROR</span>
+      </div>
+    </div>
+    <div id="logStream" style="max-height:400px;overflow-y:auto;">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 12: HEALTH MONITORING API
+════════════════════════════ -->
+<div class="page" id="p-api">
+  <div class="ph"><div class="ph-bc">Feature 13</div><h1>Health Monitoring API</h1><p>RESTful API endpoints for health data ingestion, retrieval, and real-time monitoring integration.</p></div>
+  <div class="g g3" style="margin-bottom:18px;">
+    <div class="card cn stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">API Status</span><div class="stat-ico si-v">🟢</div></div><div class="stat-val" style="font-size:22px;padding-top:8px;">Online</div><div class="delta up">↑ All systems up</div></div>
+    <div class="card cp stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">Requests Today</span><div class="stat-ico si-p">📡</div></div><div class="stat-val">2.4K</div><div class="delta up">↑ Avg response 45ms</div></div>
+    <div class="card cv stat"><div class="shine"></div><div class="stat-row"><span class="stat-lbl">API Version</span><div class="stat-ico si-n">⚡</div></div><div class="stat-val" style="font-size:22px;padding-top:8px;">v2.1</div><div class="delta up">↑ Latest stable</div></div>
+  </div>
+  <div class="g g2">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">📡 API Endpoints</div><div class="cs-sub">Available REST routes</div>
+      <div style="margin-top:8px;">
+        <div class="api-ep"><span class="api-method mGET">GET</span><div><div class="api-path">/api/v2/mood</div><div class="api-desc">Retrieve mood history</div></div></div>
+        <div class="api-ep"><span class="api-method mPOST">POST</span><div><div class="api-path">/api/v2/mood</div><div class="api-desc">Log new mood entry</div></div></div>
+        <div class="api-ep"><span class="api-method mGET">GET</span><div><div class="api-path">/api/v2/emotion/detect</div><div class="api-desc">AI emotion analysis</div></div></div>
+        <div class="api-ep"><span class="api-method mGET">GET</span><div><div class="api-path">/api/v2/risk/depression</div><div class="api-desc">Depression risk score</div></div></div>
+        <div class="api-ep"><span class="api-method mPOST">POST</span><div><div class="api-path">/api/v2/chat/message</div><div class="api-desc">AI therapist chat</div></div></div>
+        <div class="api-ep"><span class="api-method mGET">GET</span><div><div class="api-path">/api/v2/analytics/dashboard</div><div class="api-desc">Full analytics data</div></div></div>
+        <div class="api-ep"><span class="api-method mGET">GET</span><div><div class="api-path">/api/v2/predict/mood</div><div class="api-desc">Tomorrow's forecast</div></div></div>
+        <div class="api-ep"><span class="api-method mDEL">DEL</span><div><div class="api-path">/api/v2/user/data</div><div class="api-desc">GDPR data deletion</div></div></div>
+        <div class="api-ep"><span class="api-method mPUT">PUT</span><div><div class="api-path">/api/v2/user/profile</div><div class="api-desc">Update user profile</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card cp" style="margin-bottom:18px;"><div class="shine"></div>
+        <div class="ct">📊 API Performance</div><div class="cs-sub">Real-time metrics</div>
+        <div class="cw"><canvas id="apiChart"></canvas></div>
+      </div>
+      <div class="card cv"><div class="shine"></div>
+        <div class="ct">🔐 API Auth</div><div class="cs-sub">Security configuration</div>
+        <div style="margin-top:4px;">
+          <div style="padding:10px 0;border-bottom:1px solid var(--b0);"><div style="font-family:var(--fm);font-size:10px;color:var(--t4);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">API Key</div><div style="font-family:var(--fm);font-size:12px;color:var(--neo);background:rgba(0,245,212,0.05);border:1px solid var(--b0);padding:8px 12px;border-radius:var(--r3);">mindai_sk_••••••••••••••••</div></div>
+          <div style="padding:10px 0;"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);"><span>JWT Auth</span><span class="tag tn">Enabled</span></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-top:8px;"><span>Rate Limit</span><span class="tag tf">1000/hr</span></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3);margin-top:8px;"><span>SSL / HTTPS</span><span class="tag tv">Enforced</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+  PAGE 13: BACKEND ARCHITECTURE
+════════════════════════════ -->
+<div class="page" id="p-backend">
+  <div class="ph"><div class="ph-bc">Feature 14</div><h1>Backend Architecture</h1><p>Professional microservices architecture with AI/ML pipeline, real-time processing, and cloud-native design.</p></div>
+  <div class="g g3" style="margin-bottom:18px;">
+    <div class="card cn"><div class="shine"></div>
+      <div class="ct">🏗️ Tech Stack</div><div class="cs-sub">Core technologies</div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Backend</span><span class="tag tn">Node.js + Express</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Database</span><span class="tag tp">MongoDB Atlas</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Cache</span><span class="tag tf">Redis</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">AI/ML</span><span class="tag tv">Python FastAPI</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Auth</span><span class="tag tg">JWT + OAuth2</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Real-time</span><span class="tag ts">WebSocket/Socket.io</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Queue</span><span class="tag tn">RabbitMQ</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:12px;color:var(--t3);">Cloud</span><span class="tag tp">AWS / GCP</span></div>
+      </div>
+    </div>
+    <div class="card cp"><div class="shine"></div>
+      <div class="ct">🧩 Microservices</div><div class="cs-sub">Service architecture</div>
+      <div style="margin-top:8px;">
+        <div style="padding:10px;background:rgba(0,245,212,0.04);border:1px solid var(--b0);border-radius:var(--r3);margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:var(--neo);">Auth Service</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);">port:3001 · JWT · OAuth2 · 2FA</div></div>
+        <div style="padding:10px;background:rgba(167,139,250,0.04);border:1px solid var(--b0);border-radius:var(--r3);margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:var(--plasma2);">Mood Service</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);">port:3002 · CRUD · Analytics</div></div>
+        <div style="padding:10px;background:rgba(72,202,228,0.04);border:1px solid var(--b0);border-radius:var(--r3);margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:var(--frost);">AI Service</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);">port:8000 · Python · TensorFlow</div></div>
+        <div style="padding:10px;background:rgba(200,255,87,0.04);border:1px solid var(--b0);border-radius:var(--r3);margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:var(--volt);">Chat Service</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);">port:3003 · WebSocket · NLP</div></div>
+        <div style="padding:10px;background:rgba(255,77,109,0.04);border:1px solid var(--b0);border-radius:var(--r3);"><div style="font-size:12px;font-weight:600;color:var(--pulse2);">Crisis Service</div><div style="font-family:var(--fm);font-size:10px;color:var(--t4);">port:3004 · Real-time alerts</div></div>
+      </div>
+    </div>
+    <div class="card cv"><div class="shine"></div>
+      <div class="ct">⚡ System Health</div><div class="cs-sub">Live service monitoring</div>
+      <div style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">API Gateway</span><span class="st-dot std-a" style="font-size:11px;">Running</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Auth Service</span><span class="st-dot std-a" style="font-size:11px;">Running</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">AI/ML Pipeline</span><span class="st-dot std-a" style="font-size:11px;">Running</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">MongoDB</span><span class="st-dot std-a" style="font-size:11px;">Connected</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">Redis Cache</span><span class="st-dot std-a" style="font-size:11px;">Running</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">WebSocket</span><span class="st-dot std-a" style="font-size:11px;">Active</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--b0);"><span style="font-size:12px;color:var(--t3);">RabbitMQ</span><span class="st-dot std-w" style="font-size:11px;">Degraded</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;"><span style="font-size:12px;color:var(--t3);">CDN</span><span class="st-dot std-a" style="font-size:11px;">Healthy</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card cf"><div class="shine"></div>
+    <div class="ct">🗺️ Architecture Diagram</div><div class="cs-sub">System data flow</div>
+    <div style="padding:20px;overflow-x:auto;">
+      <div style="min-width:600px;display:flex;flex-direction:column;gap:14px;font-family:var(--fm);font-size:11px;">
+        <!-- Row 1: Client -->
+        <div style="display:flex;justify-content:center;">
+          <div style="padding:10px 20px;background:rgba(0,245,212,0.08);border:1px solid var(--neo);border-radius:var(--r3);color:var(--neo);text-align:center;">🌐 Client App (HTML/CSS/JS)</div>
+        </div>
+        <div style="display:flex;justify-content:center;color:var(--t4);">↓ HTTPS / WebSocket</div>
+        <!-- Row 2: Gateway -->
+        <div style="display:flex;justify-content:center;">
+          <div style="padding:10px 20px;background:rgba(72,202,228,0.08);border:1px solid var(--frost);border-radius:var(--r3);color:var(--frost);text-align:center;">⚡ API Gateway + Load Balancer + SSL</div>
+        </div>
+        <div style="display:flex;justify-content:center;color:var(--t4);">↓</div>
+        <!-- Row 3: Services -->
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <div style="padding:8px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--b0);border-radius:var(--r3);color:var(--t2);text-align:center;">🔐 Auth</div>
+          <div style="padding:8px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--b0);border-radius:var(--r3);color:var(--t2);text-align:center;">😊 Mood</div>
+          <div style="padding:8px 14px;background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.2);border-radius:var(--r3);color:var(--plasma2);text-align:center;">🧠 AI/ML</div>
+          <div style="padding:8px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--b0);border-radius:var(--r3);color:var(--t2);text-align:center;">💬 Chat</div>
+          <div style="padding:8px 14px;background:rgba(255,77,109,0.08);border:1px solid rgba(255,77,109,0.2);border-radius:var(--r3);color:var(--pulse2);text-align:center;">🚨 Crisis</div>
+          <div style="padding:8px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--b0);border-radius:var(--r3);color:var(--t2);text-align:center;">📊 Analytics</div>
+        </div>
+        <div style="display:flex;justify-content:center;color:var(--t4);">↓</div>
+        <!-- Row 4: Data -->
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <div style="padding:8px 14px;background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.2);border-radius:var(--r3);color:var(--volt2);text-align:center;">🗄️ MongoDB</div>
+          <div style="padding:8px 14px;background:rgba(255,77,109,0.05);border:1px solid rgba(255,77,109,0.15);border-radius:var(--r3);color:var(--pulse2);text-align:center;">⚡ Redis</div>
+          <div style="padding:8px 14px;background:rgba(255,190,11,0.06);border:1px solid rgba(255,190,11,0.15);border-radius:var(--r3);color:var(--solar);text-align:center;">📨 RabbitMQ</div>
+          <div style="padding:8px 14px;background:rgba(72,202,228,0.05);border:1px solid rgba(72,202,228,0.15);border-radius:var(--r3);color:var(--frost);text-align:center;">☁️ AWS S3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div><!-- /shell -->
+</div><!-- /v-app -->
+
+</div><!-- /app -->
+
+<style>
+@keyframes vw1{0%,100%{opacity:0.5;transform:scale(0.96);}50%{opacity:0.15;transform:scale(1.04);}}
+</style>
+
+<script>
+/* ════════════════════════════════════════════════
+   STARFIELD CANVAS
+════════════════════════════════════════════════ */
+(()=>{
+  const c=document.getElementById('cvs'),x=c.getContext('2d');
+  let W,H,P=[];
+  const resize=()=>{W=c.width=innerWidth;H=c.height=innerHeight;};
+  const init=()=>{P=Array.from({length:Math.floor(W*H/14000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+0.2,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,o:Math.random()*.3+0.05,c:Math.random()>.5?'0,245,212':'123,94,167'}));};
+  const draw=()=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle=`rgba(${p.c},${p.o})`;x.fill();});requestAnimationFrame(draw);};
+  resize();init();draw();window.addEventListener('resize',()=>{resize();init();});
+})();
+
+/* ════════════════════════════════════════════════
+   APP STATE
+════════════════════════════════════════════════ */
+let CU=null, CL='en', MIC_ON=false, CHARTS={};
+let MOOD_HIST=[6.5,7.2,5.8,8.1,7.5,6.9,7.4];
+let MSG_COUNT=0;
+const LOGS=[];
+
+/* ════════════════════════════════════════════════
+   CHART.JS CONFIG
+════════════════════════════════════════════════ */
+const CO={
+  responsive:true,maintainAspectRatio:false,
+  animation:{duration:900,easing:'easeInOutQuart'},
+  plugins:{legend:{display:false},tooltip:{backgroundColor:'#0e1828',borderColor:'rgba(0,245,212,0.2)',borderWidth:1,titleColor:'#f0f6ff',bodyColor:'#8da0bc',padding:12,cornerRadius:10,titleFont:{family:'Clash Display',size:13,weight:'600'},bodyFont:{family:'JetBrains Mono',size:11}}},
+  scales:{x:{grid:{color:'rgba(255,255,255,0.035)',borderColor:'transparent'},ticks:{color:'#445566',font:{family:'JetBrains Mono',size:10}}},y:{grid:{color:'rgba(255,255,255,0.035)',borderColor:'transparent'},ticks:{color:'#445566',font:{family:'JetBrains Mono',size:10}},min:0,max:10}}
+};
+
+function mkChart(id,type,labels,datasets,opts={}){
+  const cv=document.getElementById(id);if(!cv)return null;
+  if(CHARTS[id]){CHARTS[id].destroy();}
+  CHARTS[id]=new Chart(cv.getContext('2d'),{type,data:{labels,datasets},options:{...CO,...opts}});
+  return CHARTS[id];
+}
+
+function grad(ctx,c1,c2){const g=ctx.createLinearGradient(0,0,0,230);g.addColorStop(0,c1);g.addColorStop(1,c2);return g;}
+
+/* ════════════════════════════════════════════════
+   AUTH
+════════════════════════════════════════════════ */
+function showV(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function doLogin(){
+  const e=document.getElementById('lE').value.trim(),p=document.getElementById('lP').value.trim();
+  if(!e||!p){toast('error','Please fill all fields');return;}
+  CU={name:e.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),email:e};
+  bootApp();
+}
+function doReg(){
+  const n=document.getElementById('rN').value.trim(),e=document.getElementById('rE').value.trim(),p=document.getElementById('rP').value.trim();
+  if(!n||!e||!p){toast('error','Fill all fields');return;}
+  CU={name:n,email:e};toast('success','Account created! 🎉');bootApp();
+}
+function doLogout(){
+  CU=null;Object.values(CHARTS).forEach(c=>{try{c.destroy();}catch(e){}});CHARTS={};showV('v-login');closeSB();
+}
+
+function bootApp(){
+  const ini=CU.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sbAv').textContent=ini;
+  document.getElementById('sbName').textContent=CU.name;
+  const h=new Date().getHours();
+  const g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  document.getElementById('greeting').textContent=`${g}, ${CU.name.split(' ')[0]} 👋`;
+  showV('v-app');
+  gp('p-dashboard');
+  initChat();
+  buildLogs();
+  buildHeatmap();
+  setTimeout(()=>{
+    buildDashCharts();
+    animMeters();
+  },120);
+  toast('success',`Welcome, ${CU.name.split(' ')[0]}! All 14 features active 🧠`);
+}
+
+/* ════════════════════════════════════════════════
+   PAGE ROUTING
+════════════════════════════════════════════════ */
+const NAV={
+  'p-dashboard':'nl-dashboard','p-emotion':'nl-emotion','p-prediction':'nl-prediction',
+  'p-memory':'nl-memory','p-chat':'nl-chat','p-voice':'nl-voice','p-analytics':'nl-analytics',
+  'p-depression':'nl-depression','p-crisis':'nl-crisis','p-timeline':'nl-timeline',
+  'p-logging':'nl-logging','p-api':'nl-api','p-backend':'nl-backend'
+};
+
+// Lazy chart builders — keyed by page id, only run once
+const LAZY_BUILT={};
+
+function gp(id){
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p=>{p.style.display='none';p.classList.remove('on');});
+  const pg=document.getElementById(id);
+  if(!pg)return;
+  pg.style.display='block';
+  pg.classList.add('on');
+
+  // Update sidebar active state
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('on'));
+  if(NAV[id]){const nl=document.getElementById(NAV[id]);if(nl)nl.classList.add('on');}
+
+  closeSB();
+
+  // Safe addLog — only if LOGS array already exists
+  if(typeof LOGS!=='undefined'){
+    addLog('info','Navigated to '+id.replace('p-',''),new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+  }
+
+  // Lazy chart builds — each runs only once
+  if(!LAZY_BUILT[id]){
+    LAZY_BUILT[id]=true;
+    setTimeout(()=>{
+      if(id==='p-emotion')       buildRadar();
+      if(id==='p-analytics')     buildAnalyticsCharts();
+      if(id==='p-prediction')    buildPredChart();
+      if(id==='p-depression')    buildRiskChart();
+      if(id==='p-timeline')      buildTimelineCharts();
+      if(id==='p-api')           buildApiChart();
+    },80);
+  }
+}
+
+/* ════════════════════════════════════════════════
+   CHARTS
+════════════════════════════════════════════════ */
+function buildDashCharts(){
+  const cv=document.getElementById('dashMood');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const g=grad(ctx,'rgba(0,245,212,0.25)','rgba(0,245,212,0)');
+  mkChart('dashMood','line',['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[{data:MOOD_HIST,borderColor:'#00f5d4',backgroundColor:g,borderWidth:2.5,fill:true,tension:0.45,pointBackgroundColor:'#00f5d4',pointBorderColor:'#01030a',pointBorderWidth:2,pointRadius:5,pointHoverRadius:8}]);
+}
+
+function buildAnalyticsCharts(){
+  // Bar
+  const bv=document.getElementById('analyticsBar');
+  if(bv){
+    const ctx=bv.getContext('2d');
+    const g=grad(ctx,'rgba(123,94,167,0.7)','rgba(123,94,167,0.1)');
+    mkChart('analyticsBar','bar',['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],[{data:MOOD_HIST,backgroundColor:g,borderRadius:7,borderSkipped:false}]);
+  }
+  // Doughnut
+  const pv=document.getElementById('analyticsPie');
+  if(pv){
+    if(CHARTS.analyticsPie){CHARTS.analyticsPie.destroy();}
+    CHARTS.analyticsPie=new Chart(pv.getContext('2d'),{type:'doughnut',data:{labels:['Happy','Calm','Anxious','Sad','Neutral','Excited'],datasets:[{data:[35,22,14,10,12,7],backgroundColor:['#00f5d4','#c8ff57','#ff4d6d','#a78bfa','#445566','#ffbe0b'],borderWidth:2,borderColor:'#040810',hoverOffset:10}]},options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:true,position:'bottom',labels:{color:'#8da0bc',font:{family:'JetBrains Mono',size:10},padding:12,boxWidth:10}}}}});
+  }
+}
+
+function buildPredChart(){
+  const cv=document.getElementById('predChart');if(!cv)return;
+  const labels=Array.from({length:30},(_,i)=>`Mar ${i+1}`);
+  const actual=[5.2,6.8,7.1,4.9,8.2,7.5,6.3,9.1,7.8,5.5,8.0,7.2,7.4,6.9,7.8,8.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
+  const predicted=[5.5,7.0,7.3,5.1,8.0,7.3,6.5,8.8,7.6,5.8,7.8,7.0,7.2,7.1,7.9,8.3,7.5,7.8,8.1,7.4,8.0,7.6,7.9,8.2,7.7,8.0,8.3,7.9,8.1,7.8];
+  const cv2=document.getElementById('predChart').getContext('2d');
+  const g1=cv2.createLinearGradient(0,0,0,230);g1.addColorStop(0,'rgba(0,245,212,0.2)');g1.addColorStop(1,'rgba(0,245,212,0)');
+  mkChart('predChart','line',labels,[
+    {label:'Actual',data:actual,borderColor:'#00f5d4',backgroundColor:g1,borderWidth:2.5,fill:true,tension:0.4,pointRadius:3,pointBackgroundColor:'#00f5d4'},
+    {label:'Predicted',data:predicted,borderColor:'#a78bfa',backgroundColor:'transparent',borderWidth:2,borderDash:[5,4],tension:0.4,pointRadius:2,pointBackgroundColor:'#a78bfa'}
+  ]);
+}
+
+function buildRiskChart(){
+  const cv=document.getElementById('riskTrend');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  const g=grad(ctx,'rgba(255,77,109,0.2)','rgba(255,77,109,0)');
+  mkChart('riskTrend','line',Array.from({length:10},(_,i)=>`Mar ${i+4}`),[{data:[42,38,35,30,28,32,27,25,30,28],borderColor:'#ff4d6d',backgroundColor:g,borderWidth:2,fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#ff4d6d'}]);
+}
+
+function buildTimelineCharts(){
+  const cv=document.getElementById('tlChart');
+  if(cv){
+    const ctx=cv.getContext('2d');const g=grad(ctx,'rgba(0,245,212,0.2)','rgba(0,245,212,0)');
+    mkChart('tlChart','line',Array.from({length:13},(_,i)=>`Mar ${i+1}`),[{data:[5.2,6.8,7.1,4.9,8.2,7.5,6.3,9.1,7.8,5.5,8.0,7.2,7.4],borderColor:'#00f5d4',backgroundColor:g,borderWidth:2.5,fill:true,tension:0.4,pointRadius:4,pointBackgroundColor:'#00f5d4'}]);
+  }
+  const cv2=document.getElementById('tlMulti');
+  if(cv2){
+    const labels=Array.from({length:13},(_,i)=>`Mar ${i+1}`);
+    mkChart('tlMulti','line',labels,[
+      {label:'Joy',data:[70,72,75,40,85,78,60,90,82,45,80,72,74],borderColor:'#ffbe0b',borderWidth:2,fill:false,tension:0.4,pointRadius:3},
+      {label:'Calm',data:[55,60,65,30,70,65,55,75,68,40,70,62,64],borderColor:'#00e5a0',borderWidth:2,fill:false,tension:0.4,pointRadius:3},
+      {label:'Anxiety',data:[30,25,20,60,18,22,35,15,20,55,22,28,23],borderColor:'#ff4d6d',borderWidth:2,fill:false,tension:0.4,pointRadius:3}
+    ],{responsive:true,maintainAspectRatio:false,animation:{duration:900},plugins:{legend:{display:true,position:'bottom',labels:{color:'#8da0bc',font:{family:'JetBrains Mono',size:10},padding:14,boxWidth:10}},tooltip:CO.plugins.tooltip},scales:CO.scales});
+  }
+}
+
+function buildApiChart(){
+  const cv=document.getElementById('apiChart');if(!cv)return;
+  const labels=Array.from({length:12},(_,i)=>`${i*2}:00`);
+  mkChart('apiChart','bar',labels,[{data:[120,85,200,340,280,420,380,290,310,245,180,140],backgroundColor:'rgba(0,245,212,0.35)',borderRadius:5,borderSkipped:false}]);
+}
+
+// Emotion Radar
+function buildRadar(){
+  const cv=document.getElementById('emotionRadar');if(!cv)return;
+  if(CHARTS.emotionRadar){CHARTS.emotionRadar.destroy();}
+  CHARTS.emotionRadar=new Chart(cv.getContext('2d'),{type:'radar',data:{labels:['Joy','Anger','Fear','Sadness','Disgust','Surprise','Anticipation','Trust'],datasets:[{data:[72,8,5,10,3,15,60,68],borderColor:'#00f5d4',backgroundColor:'rgba(0,245,212,0.12)',borderWidth:2,pointBackgroundColor:'#00f5d4',pointBorderColor:'#01030a',pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{grid:{color:'rgba(255,255,255,0.06)'},pointLabels:{color:'#8da0bc',font:{family:'JetBrains Mono',size:10}},ticks:{display:false},beginAtZero:true,max:100}}}});
+}
+
+/* ════════════════════════════════════════════════
+   EMOTION METERS ANIMATION
+════════════════════════════════════════════════ */
+function animMeters(){
+  [['eJoy',72],['eCalm',58],['eAnx',23],['eFoc',65],['eNrg',44]].forEach(([id,v],i)=>{
+    setTimeout(()=>{const el=document.getElementById(id);if(el)el.style.width=v+'%';},i*100+300);
+  });
+}
+
+/* ════════════════════════════════════════════════
+   MOOD FORM
+════════════════════════════════════════════════ */
+let selMood=null;
+function pickMood(el,emoji,label,score){
+  document.querySelectorAll('.mood-o').forEach(m=>m.classList.remove('sel'));
+  el.classList.add('sel');selMood={emoji,label,score};
+}
+function submitMood(){
+  if(!selMood){toast('warning','Select a mood first');return;}
+  const intensity=parseInt(document.getElementById('intSlider').value);
+  const score=(selMood.score+intensity)/2;
+  document.getElementById('sMood').textContent=score.toFixed(1);
+  MOOD_HIST.push(score);if(MOOD_HIST.length>7)MOOD_HIST.shift();
+  if(CHARTS.dashMood){CHARTS.dashMood.data.datasets[0].data=[...MOOD_HIST];CHARTS.dashMood.update();}
+  if(score<=2){document.getElementById('crisisBar').style.display='flex';toast('error','🚨 Crisis detected! Please seek help.',7000);}
+  else{document.getElementById('crisisBar').style.display='none';}
+  addLog('ok',`Mood logged: ${selMood.emoji} ${selMood.label} · Score ${score.toFixed(1)}`,new Date().toLocaleTimeString());
+  toast('success',`${selMood.emoji} ${selMood.label} logged · Score ${score.toFixed(1)}`);
+  selMood=null;document.querySelectorAll('.mood-o').forEach(m=>m.classList.remove('sel'));
+  document.getElementById('moodNote').value='';
+  setTimeout(()=>gp('p-dashboard'),700);
+}
+
+/* ════════════════════════════════════════════════
+   CHATBOT + MULTI-LANGUAGE
+════════════════════════════════════════════════ */
+const GREET={
+  en:"Hello! I'm CareLoop AI, your 24/7 mental health companion. I use advanced AI to understand and support your emotional wellbeing. How are you feeling today? 💙",
+  ta:"வணக்கம்! நான் CareLoop AI உங்கள் மனநல துணை. இன்று நீங்கள் எப்படி உணர்கிறீர்கள்? 💙",
+  hi:"नमस्ते! मैं CareLoop AI हूँ, आपका AI मानसिक स्वास्थ्य साथी। आज आप कैसा महसूस कर रहे हैं? 💙",
+  es:"¡Hola! Soy CareLoop AI, tu compañero de salud mental con IA. ¿Cómo te sientes hoy? 💙",
+  fr:"Bonjour! Je suis CareLoop AI. Comment vous sentez-vous aujourd'hui? 💙",
+  de:"Hallo! Ich bin CareLoop AI, Ihr KI-Begleiter für psychische Gesundheit. Wie fühlen Sie sich? 💙",
+  zh:"你好！我是CareLoop AI，您的AI心理健康伴侣。您今天感觉怎么样？💙",
+  ar:"مرحباً! أنا CareLoop AI رفيقك لصحتك النفسية. كيف تشعر اليوم؟ 💙"
+};
+
+const REPLIES={
+  anxiety:["Anxiety can feel overwhelming, but you're not alone. Let's try box breathing: inhale 4s, hold 4s, exhale 4s, hold 4s. Ready? 🌬️","I understand anxiety deeply. One technique that works: name 5 things you can see right now. Take your time — grounding yourself in the present interrupts the anxiety loop.","Your nervous system is trying to protect you — but it's misfiring. Let's do a body scan together. Close your eyes and scan from your feet upward, releasing tension at each point."],
+  sad:["I'm truly sorry you're feeling this way. Sadness is a natural, valid emotion. You don't need to rush through it — I'm here with you. Can you tell me what happened?","Thank you for sharing that with me. I've noted this moment in your emotional memory. What is one small, gentle act of self-care you could give yourself right now?","Sadness often tells us what we value — what feels lost or hurt is something that matters deeply to you. Would you like to explore what's underneath this feeling?"],
+  stressed:["Work stress is incredibly real. Let's break it down — what is the ONE most pressing thing right now? Often what feels like everything is really just one or two things amplified.","When overwhelmed, our brain goes into emergency mode. Let's reset: stand up, take 3 deep breaths, then write the three most important tasks. Everything else can wait."],
+  depressed:["I hear you, and I want you to know: what you're feeling is real and it takes enormous strength to reach out. You're not alone in this. Can you tell me more about what's been going on?","Depression lies — it tells you things will always be this way. But it won't. We have good evidence for that. Right now, what's one tiny thing — even getting a glass of water — you could do?"],
+  sleep:["Sleep and mental health are deeply connected. Your brain literally processes emotions during REM sleep. Have you tried 4-7-8 breathing before bed? Inhale 4s, hold 7s, exhale 8s.","A consistent bedtime is the single most effective sleep intervention. What time would work for you? I'll set a wind-down reminder."],
+  breathing:["Let's do box breathing together. I'll guide you: Breathe IN slowly... 1... 2... 3... 4... HOLD... 1... 2... 3... 4... Breathe OUT... 1... 2... 3... 4... HOLD... 1... 2... 3... 4... 🌬️ How do you feel?"],
+  default:["I hear you. Your feelings are completely valid, and it takes courage to express them. Would you like to explore what's triggering this? 💙","Thank you for trusting me with this. I'm analyzing your emotional patterns and I can see you're going through something significant. You're not alone.","You're doing something powerful by talking about this — research shows that naming emotions reduces their neurological intensity. What feels most heavy right now?","I've stored this in your memory and I'll hold space for you in future sessions. What would feel most helpful right now — talking it through, a breathing exercise, or just being heard?","Your resilience is genuinely remarkable. I've seen your emotional journey and you have overcome every single difficult day so far. This is another one you will get through. 💪"]
+};
+
+function getReply(msg){
+  const m=msg.toLowerCase();
+  if(['anxious','anxiety','panic','worried','nervous'].some(k=>m.includes(k)))return rand(REPLIES.anxiety);
+  if(['sad','depress','hopeless','cry','grief','down'].some(k=>m.includes(k)))return rand(REPLIES.depressed);
+  if(['stress','overwhelm','pressure','too much','work'].some(k=>m.includes(k)))return rand(REPLIES.stressed);
+  if(['sleep','insomnia','tired','exhausted','can\'t sleep'].some(k=>m.includes(k)))return rand(REPLIES.sleep);
+  if(['breath','breathing','breathe'].some(k=>m.includes(k)))return rand(REPLIES.breathing);
+  const crisis=['suicide','kill myself','end my life','don\'t want to live','hurt myself'];
+  if(crisis.some(k=>m.includes(k)))return"I'm very concerned about you right now and I care deeply about your safety. 🆘 Please reach out immediately: iCall India: 9152987821 | 988 Lifeline (US): 988. You matter. Will you call one of these numbers right now?";
+  return rand(REPLIES.default);
+}
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function initChat(){
+  const msgs=document.getElementById('chatMsgs');if(!msgs)return;
+  msgs.innerHTML='';addMsg('ai',GREET[CL]||GREET.en);MSG_COUNT=1;updMsgCount();
+}
+function addMsg(role,text){
+  const msgs=document.getElementById('chatMsgs');if(!msgs)return;
+  const ini=role==='user'?(CU?CU.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'U'):'🧠';
+  const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');d.className=`msg ${role}`;
+  d.innerHTML=`<div class="msg-av ${role==='ai'?'ai-av':'usr-av'}">${ini}</div><div><div class="bubble">${text}</div><div class="btime">${t}</div></div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('chatMsgs');if(!msgs)return null;
+  const d=document.createElement('div');d.className='msg ai';
+  d.innerHTML=`<div class="msg-av ai-av">🧠</div><div><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+function sendMsg(){
+  const inp=document.getElementById('chatIn');const txt=inp.value.trim();if(!txt)return;
+  addMsg('user',txt);inp.value='';inp.style.height='auto';
+  MSG_COUNT++;updMsgCount();
+  addLog('info',`Chat message sent · ${CL.toUpperCase()}`,new Date().toLocaleTimeString());
+  const ty=addTyping();
+  setTimeout(()=>{if(ty)ty.remove();addMsg('ai',getReply(txt));MSG_COUNT++;updMsgCount();},900+Math.random()*1400);
+}
+function qSend(t){document.getElementById('chatIn').value=t;gp('p-chat');setTimeout(sendMsg,100);}
+function ckEnter(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function autoH(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function updMsgCount(){const el=document.getElementById('msgCount');if(el)el.textContent=MSG_COUNT;}
+function clearMemory(){document.getElementById('convMem').innerHTML='<div style="font-family:var(--fm);font-size:11px;color:var(--t4);padding:12px;text-align:center;">Memory cleared</div>';toast('success','Conversation memory cleared');}
+
+function setLang(el,lang){document.querySelectorAll('.lpill').forEach(p=>p.classList.remove('on'));el.classList.add('on');changeLang(lang);}
+function changeLang(lang){
+  CL=lang;
+  if(document.getElementById('langPick'))document.getElementById('langPick').value=lang;
+  const msgs=document.getElementById('chatMsgs');if(msgs){msgs.innerHTML='';addMsg('ai',GREET[lang]||GREET.en);MSG_COUNT=1;updMsgCount();}
+  toast('info',`Language set to ${lang.toUpperCase()}`);
+  addLog('info',`Language changed to ${lang.toUpperCase()}`,new Date().toLocaleTimeString());
+}
+
+/* ════════════════════════════════════════════════
+   VOICE AI
+════════════════════════════════════════════════ */
+let MIC_REC=null;
+function toggleMic(){
+  const btn=document.getElementById('micBtn');
+  if(!MIC_ON){
+    if(!('webkitSpeechRecognition'in window||'SpeechRecognition'in window)){toast('warning','Voice requires Chrome/Edge');return;}
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    MIC_REC=new SR();MIC_REC.lang=CL==='ta'?'ta-IN':CL==='hi'?'hi-IN':'en-US';MIC_REC.interimResults=false;
+    MIC_REC.onresult=e=>{document.getElementById('chatIn').value=e.results[0][0].transcript;toast('success','Voice captured ✓');};
+    MIC_REC.onend=()=>{MIC_ON=false;if(btn)btn.classList.remove('rec');};
+    MIC_REC.start();MIC_ON=true;if(btn)btn.classList.add('rec');toast('info','🎤 Listening...');
+  }else{if(MIC_REC)MIC_REC.stop();MIC_ON=false;if(btn)btn.classList.remove('rec');}
+}
+
+function toggleVoiceBtn(){
+  const btn=document.getElementById('voiceBtn');
+  const status=document.getElementById('voiceStatus');
+  const transcript=document.getElementById('voiceTranscript');
+  if(!MIC_ON){
+    if(!('webkitSpeechRecognition'in window||'SpeechRecognition'in window)){
+      toast('warning','Voice requires Chrome/Edge browser');
+      transcript.textContent='Voice recognition not available. Please use Chrome or Edge.';
+      return;
+    }
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    MIC_REC=new SR();MIC_REC.lang=CL==='ta'?'ta-IN':CL==='hi'?'hi-IN':'en-US';MIC_REC.interimResults=true;MIC_REC.continuous=true;
+    MIC_REC.onresult=e=>{const t=Array.from(e.results).map(r=>r[0].transcript).join(' ');transcript.textContent=t;};
+    MIC_REC.onend=()=>{MIC_ON=false;btn.style.borderColor='var(--neo)';btn.style.boxShadow='0 0 30px rgba(0,245,212,0.2)';status.textContent='TAP TO SPEAK';};
+    MIC_REC.start();MIC_ON=true;
+    btn.style.borderColor='var(--pulse)';btn.style.boxShadow='0 0 40px rgba(255,77,109,0.35)';
+    status.textContent='LISTENING...';transcript.textContent='';
+    toast('info','🎤 Voice AI active — speak now');
+  }else{if(MIC_REC)MIC_REC.stop();MIC_ON=false;btn.style.borderColor='var(--neo)';status.textContent='TAP TO SPEAK';}
+}
+
+/* ════════════════════════════════════════════════
+   LOGGING SYSTEM
+════════════════════════════════════════════════ */
+const SEED_LOGS=[
+  {time:'08:42',type:'ok',msg:'Mood logged · 😊 Happy · Score 8.1'},
+  {time:'08:55',type:'warn',msg:'Risk score elevated for user bob@email.com'},
+  {time:'09:15',type:'err',msg:'Crisis alert triggered for sarah@email.com'},
+  {time:'09:30',type:'ok',msg:'AI model retrained · 1,204 new data points'},
+  {time:'10:00',type:'info',msg:'342 active users this session'},
+  {time:'10:15',type:'ok',msg:'Language model cache refreshed · 8 langs'},
+  {time:'10:30',type:'warn',msg:'Memory usage at 74% — monitoring'},
+  {time:'10:45',type:'ok',msg:'Prediction model accuracy: 91.4%'},
+  {time:'11:00',type:'info',msg:'API rate limit cleared for demo@mindai.com'},
+  {time:'11:15',type:'ok',msg:'Chat session started · language: EN'},
+];
+function buildLogs(){SEED_LOGS.forEach(l=>addLog(l.type,l.msg,l.time));}
+function addLog(type,msg,time=''){
+  LOGS.unshift({type,msg,time:time||new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  if(LOGS.length>100)LOGS.pop();
+  renderLogs('all');
+}
+function renderLogs(filter){
+  const el=document.getElementById('logStream');if(!el)return;
+  const filtered=filter==='all'?LOGS:LOGS.filter(l=>l.type===filter||l.type==='info'&&filter==='ok');
+  el.innerHTML=filtered.slice(0,50).map(l=>{
+    const badge=l.type==='err'?'lb-err':l.type==='warn'?'lb-warn':l.type==='ok'?'lb-ok':'lb-info';
+    const lbl=l.type==='err'?'ERROR':l.type==='warn'?'WARN':l.type==='ok'?'OK':'INFO';
+    return`<div class="log-item"><span class="log-time" style="color:var(--t4);">${l.time}</span><span class="log-msg">${l.msg}</span><span class="log-badge ${badge}">${lbl}</span></div>`;
+  }).join('');
+}
+function filterLogs(f){renderLogs(f);}
+
+/* ════════════════════════════════════════════════
+   HEATMAP (Analytics)
+════════════════════════════════════════════════ */
+function buildHeatmap(){
+  const el=document.getElementById('heatmap');if(!el)return;
+  const data=Array.from({length:28},()=>Math.random()*10);
+  el.innerHTML=data.map(v=>{
+    const a=v/10;
+    const c=v>7?`0,245,212`:v>4?`255,190,11`:`255,77,109`;
+    return`<div title="Score: ${v.toFixed(1)}" style="width:100%;padding-bottom:100%;border-radius:4px;background:rgba(${c},${a*0.7+0.05});border:1px solid rgba(${c},0.15);cursor:pointer;"></div>`;
+  }).join('');
+}
+
+/* ════════════════════════════════════════════════
+   EMOTION RADAR — built lazily via LAZY_BUILDS map
+════════════════════════════════════════════════ */
+// No override needed — radar is triggered inside LAZY_BUILDS in gp()
+
+/* ════════════════════════════════════════════════
+   CRISIS HELPER
+════════════════════════════════════════════════ */
+function crisisHelp(){
+  toast('info','📞 iCall India: 9152987821 — Available 24/7',8000);
+  setTimeout(()=>toast('info','💙 You are not alone. Help is available right now.',8000),1500);
+  addLog('err','CRISIS HELP triggered by user',new Date().toLocaleTimeString());
+}
+
+/* ════════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════════ */
+function toast(type,msg,dur=4000){
+  const icons={success:'✅',error:'❌',warning:'⚠️',info:'💡'};
+  const w=document.getElementById('toasts');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<span class="toast-ico">${icons[type]||'💡'}</span><span class="toast-msg">${msg}</span><button class="toast-x" onclick="this.parentElement.remove()">×</button>`;
+  w.appendChild(t);
+  setTimeout(()=>{t.classList.add('bye');setTimeout(()=>t.remove(),300);},dur);
+}
+
+/* ════════════════════════════════════════════════
+   SIDEBAR MOBILE
+════════════════════════════════════════════════ */
+function toggleSB(){const s=document.getElementById('sb'),o=document.getElementById('ov');s.classList.toggle('open');o.style.display=s.classList.contains('open')?'block':'none';}
+function closeSB(){document.getElementById('sb').classList.remove('open');document.getElementById('ov').style.display='none';}
+
+/* AI Insights rotator */
+const INSIGHTS=[
+  '"Your mood patterns show a consistent dip on Monday mornings. A short mindfulness session before work could boost your baseline mood by 1.2 points."',
+  '"Based on 14 days of data, you feel best after social interactions. Try scheduling meaningful conversations this week."',
+  '"Your anxiety levels dropped 28% this week. The breathing exercises are having a measurable impact — keep going."',
+  '"Sleep quality strongly correlates with your mood scores. A consistent bedtime could improve your wellbeing by up to 1.5 points."',
+  '"Your gratitude sessions have a 34% positive effect on next-day mood. This habit is worth protecting at all costs."'
+];
+window.addEventListener('load',()=>{
+  const el=document.getElementById('aiInsight');
+  if(el)el.textContent=INSIGHTS[Math.floor(Math.random()*INSIGHTS.length)];
+});
+
+window.addEventListener('load',()=>{
+  const el=document.getElementById('aiInsight');
+  if(el)el.textContent=INSIGHTS[Math.floor(Math.random()*INSIGHTS.length)];
+});
+
+/* ════════════════════════════════════════════════════════════════
+   ① VOICE ASSISTANT ENGINE
+   ─ Continuous STT → intent matching → Claude AI → TTS reply
+════════════════════════════════════════════════════════════════ */
+let VA_ACTIVE=false, VA_REC=null, VA_WAVE_ANIM=null;
+const VA_CANVAS=()=>document.getElementById('vaWaveCanvas');
+const VA_CTX=()=>VA_CANVAS()?.getContext('2d');
+
+function setVAStatus(state,text){
+  const dot=document.getElementById('vaStatusDot');
+  const txt=document.getElementById('vaStatusText');
+  if(dot){dot.className='va-status-dot';if(state!=='idle')dot.classList.add(state);}
+  if(txt)txt.textContent=text;
+}
+
+function toggleVA(){
+  if(VA_ACTIVE){stopVA();}else{startVA();}
+}
+
+function startVA(){
+  if(!('webkitSpeechRecognition'in window||'SpeechRecognition'in window)){
+    toast('warning','Voice Assistant requires Chrome or Edge browser');return;
+  }
+  VA_ACTIVE=true;
+  document.getElementById('vaOrb').classList.add('active');
+  document.getElementById('vaBtnMain').innerHTML='<span>🔴 Listening…</span>';
+  document.getElementById('vaBtnStop').style.display='inline-flex';
+  document.getElementById('vaBtnMain').style.display='none';
+  setVAStatus('listening','Listening…');
+
+  const transcript=document.getElementById('vaTranscript');
+  transcript.innerHTML='';transcript.classList.add('live');
+
+  // Start waveform animation
+  startWaveAnimation();
+
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  VA_REC=new SR();
+  VA_REC.lang=document.getElementById('v2vLang')?.value||'en-US';
+  VA_REC.continuous=false;
+  VA_REC.interimResults=true;
+
+  VA_REC.onresult=(e)=>{
+    let interim='',final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)final+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    transcript.textContent=(final||interim)||'';
+    if(final){
+      setVAStatus('processing','Processing…');
+      vaHandleCommand(final.trim());
+    }
+  };
+
+  VA_REC.onerror=(e)=>{
+    if(e.error!=='aborted'){
+      setVAStatus('idle','Error — tap to retry');
+      toast('warning','Voice: '+e.error);
+    }
+  };
+
+  VA_REC.onend=()=>{
+    if(VA_ACTIVE){
+      // Restart for continuous listening
+      setTimeout(()=>{try{VA_REC.start();}catch(e){}},400);
+      setVAStatus('listening','Listening…');
+    }
+  };
+
+  try{VA_REC.start();}catch(e){toast('warning','Could not start voice recognition');}
+  addLog('info','Voice Assistant activated',ts());
+}
+
+function stopVA(){
+  VA_ACTIVE=false;
+  if(VA_REC){try{VA_REC.abort();}catch(e){}}
+  stopWaveAnimation();
+  document.getElementById('vaOrb').classList.remove('active');
+  document.getElementById('vaBtnMain').innerHTML='<span>🎙️ Start Voice</span>';
+  document.getElementById('vaBtnMain').style.display='inline-flex';
+  document.getElementById('vaBtnStop').style.display='none';
+  document.getElementById('vaTranscript').classList.remove('live');
+  setVAStatus('idle','Tap orb to activate');
+  addLog('info','Voice Assistant deactivated',ts());
+}
+
+async function vaHandleCommand(cmd){
+  const lower=cmd.toLowerCase();
+
+  // ── Built-in dashboard commands ──
+  if(lower.includes('mood score')||lower.includes('how am i feeling')){
+    const score=document.getElementById('sMood')?.textContent||'7.4';
+    const resp=`Your current mood score is ${score} out of 10. ${parseFloat(score)>=7?'You are doing great today!':parseFloat(score)>=5?'Your mood is moderate today.':'You might want to do a check-in session.'}`;
+    vaSpeak(resp);
+    vaSetTranscript('📊 '+resp);
+    return;
+  }
+  if(lower.includes('streak')){
+    const resp='You have a 14-day wellness streak. Amazing consistency!';
+    vaSpeak(resp);vaSetTranscript('🔥 '+resp);return;
+  }
+  if(lower.includes('risk')||lower.includes('depression')){
+    const resp='Your current depression risk score is 30%, which is in the low risk range. Keep maintaining your wellness habits.';
+    vaSpeak(resp);vaSetTranscript('🛡️ '+resp);return;
+  }
+  if(lower.includes('breath')){
+    vaSpeak('Starting a 4-count box breathing exercise. Breathe in for 4, hold for 4, out for 4, hold for 4. Begin now. Inhale... 1, 2, 3, 4. Hold... 1, 2, 3, 4. Exhale... 1, 2, 3, 4. Hold... 1, 2, 3, 4. Well done.');
+    vaSetTranscript('🌬️ Box breathing exercise started');return;
+  }
+  if(lower.includes('remind')||lower.includes('reminder')){
+    const resp='You have 4 active reminders today. Morning check-in at 7 AM, mindfulness at 9 AM, hydration break at noon, and sleep routine at 9:30 PM.';
+    vaSpeak(resp);vaSetTranscript('🔔 '+resp);return;
+  }
+  if(lower.includes('help')||lower.includes('crisis')){
+    crisisHelp();vaSpeak('Connecting you to emergency support. The iCall helpline in India is 9152987821. You are not alone.');return;
+  }
+  if(lower.includes('navigate')||lower.includes('go to')){
+    const pages={'dashboard':null,'emotion':'p-emotion','prediction':'p-prediction','chat':'p-chat','analytics':'p-analytics','timeline':'p-timeline'};
+    for(const [name,id] of Object.entries(pages)){
+      if(lower.includes(name)&&id){gp(id);vaSpeak('Navigating to '+name);vaSetTranscript('🧭 Navigated to '+name);return;}
+    }
+  }
+
+  // ── Send to AI (Claude) for complex queries ──
+  setVAStatus('processing','Asking CareLoop AI…');
+  try{
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:200,
+        system:'You are CareLoop AI voice assistant. Give SHORT, warm, helpful responses (1-2 sentences max) suitable for text-to-speech. No markdown, no lists. Just natural spoken language.',
+        messages:[{role:'user',content:cmd}]
+      })
+    });
+    if(response.ok){
+      const data=await response.json();
+      const reply=data.content?.[0]?.text||vaFallback(cmd);
+      vaSpeak(reply);vaSetTranscript('🤖 '+reply);
+    }else{
+      const fallback=vaFallback(cmd);vaSpeak(fallback);vaSetTranscript(fallback);
+    }
+  }catch(e){
+    const fallback=vaFallback(cmd);vaSpeak(fallback);vaSetTranscript(fallback);
+  }
+  setVAStatus('listening','Listening…');
+}
+
+function vaFallback(cmd){
+  const m=cmd.toLowerCase();
+  if(['anxious','stress','worry'].some(k=>m.includes(k)))return"I hear that you're feeling stressed. Try taking 3 slow deep breaths. Inhale for 4 counts, hold, then exhale slowly. I'm here with you.";
+  if(['sad','down','depressed'].some(k=>m.includes(k)))return"I'm sorry you're feeling that way. Your emotions are valid. Would you like to do a mood check-in or talk to the AI therapist?";
+  if(['happy','great','good'].some(k=>m.includes(k)))return"That's wonderful to hear! Your positive energy is logged in your wellness record. Keep going!";
+  return"I heard you. You can ask me about your mood score, start a breathing exercise, navigate to any page, or just talk to me. I'm here.";
+}
+
+function vaSpeak(text){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(text);
+  utt.rate=parseFloat(document.getElementById('srSpeed')?.value||'1');
+  utt.pitch=1.05;utt.volume=1;
+  // Prefer a natural female voice
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=voices.find(v=>v.name.includes('Samantha')||v.name.includes('Karen')||v.name.includes('Female')||v.lang.startsWith('en'));
+  if(preferred)utt.voice=preferred;
+  utt.onstart=()=>setVAStatus('speaking','Speaking…');
+  utt.onend=()=>{if(VA_ACTIVE)setVAStatus('listening','Listening…');};
+  window.speechSynthesis.speak(utt);
+}
+
+function vaSetTranscript(text){
+  const el=document.getElementById('vaTranscript');
+  if(el){el.innerHTML='';el.textContent=text;}
+}
+
+function vaReadPage(){
+  const summary=buildPageSummary();vaSpeak(summary);
+  toast('info','📖 Reading page aloud');
+}
+
+function vaCmdSim(cmd){
+  vaSetTranscript(cmd);
+  document.getElementById('vaStatusText').textContent='Processing: '+cmd;
+  vaHandleCommand(cmd);
+}
+
+/* Waveform canvas animator */
+function startWaveAnimation(){
+  const canvas=VA_CANVAS();if(!canvas)return;
+  const ctx=VA_CTX();if(!ctx)return;
+  let phase=0;
+  function draw(){
+    if(!VA_ACTIVE){ctx.clearRect(0,0,canvas.width,canvas.height);return;}
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const W=canvas.width,H=canvas.height,mid=H/2;
+    // Draw 3 animated sine waves
+    const waves=[
+      {amp:12,freq:0.04,speed:0.08,color:'rgba(245,158,11,0.7)'},
+      {amp:8,freq:0.07,speed:0.12,color:'rgba(251,113,133,0.5)'},
+      {amp:5,freq:0.1,speed:0.06,color:'rgba(110,231,183,0.4)'}
+    ];
+    waves.forEach((w,i)=>{
+      ctx.beginPath();ctx.strokeStyle=w.color;ctx.lineWidth=1.5;
+      for(let x=0;x<W;x++){
+        const y=mid+Math.sin(x*w.freq+phase*(i+1)*w.speed)*w.amp;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    });
+    phase+=1;
+    VA_WAVE_ANIM=requestAnimationFrame(draw);
+  }
+  draw();
+}
+function stopWaveAnimation(){
+  if(VA_WAVE_ANIM)cancelAnimationFrame(VA_WAVE_ANIM);
+  const canvas=VA_CANVAS();const ctx=VA_CTX();
+  if(ctx&&canvas)ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   ② SCREEN READER ENGINE
+   ─ ARIA + SpeechSynthesis · reads any selected content
+════════════════════════════════════════════════════════════════ */
+let SR_READING=false, SR_SELECTED='full-page';
+
+function srSelectOption(el,key){
+  document.querySelectorAll('.sr-option').forEach(o=>o.classList.remove('sr-option-active'));
+  document.querySelectorAll('.sr-radio').forEach(r=>r.classList.remove('sr-radio-active'));
+  el.classList.add('sr-option-active');
+  const radio=document.getElementById('sro-'+key);
+  if(radio)radio.classList.add('sr-radio-active');
+  SR_SELECTED=key;
+}
+
+function srToggle(){
+  if(SR_READING){srStop();}else{srPlay();}
+}
+
+function srPlay(){
+  if(!('speechSynthesis'in window)){toast('warning','Text-to-Speech not supported in this browser');return;}
+  SR_READING=true;
+  document.getElementById('srOrb').classList.add('reading');
+  document.getElementById('srOrbLabel').textContent='READING…';
+  document.getElementById('srPlayBtn').style.display='none';
+  document.getElementById('srStopBtn').style.display='inline-flex';
+
+  const text=buildReadText(SR_SELECTED);
+  window.speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(text);
+  utt.rate=parseFloat(document.getElementById('srSpeed')?.value||'1');
+  utt.pitch=1.0;utt.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.name.includes('Samantha')||v.name.includes('Karen')||v.lang.startsWith('en'));
+  if(v)utt.voice=v;
+  utt.onend=()=>srStop();
+  utt.onerror=()=>srStop();
+  window.speechSynthesis.speak(utt);
+  toast('info','📖 Screen reader active');
+  addLog('info','Screen reader started · '+SR_SELECTED,ts());
+}
+
+function srStop(){
+  SR_READING=false;
+  window.speechSynthesis.cancel();
+  document.getElementById('srOrb').classList.remove('reading');
+  document.getElementById('srOrbLabel').textContent='TAP TO READ';
+  document.getElementById('srPlayBtn').style.display='inline-flex';
+  document.getElementById('srStopBtn').style.display='none';
+}
+
+function buildReadText(key){
+  const moodScore=document.getElementById('sMood')?.textContent||'7.4';
+  const insight=document.getElementById('aiInsight')?.textContent||'';
+  const greeting=document.getElementById('greeting')?.textContent||'';
+  switch(key){
+    case'mood-score':
+      return`Your current mood score is ${moodScore} out of 10. This is based on your recent check-ins and AI emotion analysis.`;
+    case'ai-insight':
+      return`CareLoop AI insight: ${insight.replace(/["""]/g,'')}`;
+    case'crisis-check':
+      return'Crisis detection system is active. No crisis events detected today. Your depression risk is 30 percent, which is in the low risk range.';
+    case'dashboard-summary':
+      return buildPageSummary();
+    case'full-page':
+    default:
+      return buildPageSummary()+' '+insight.replace(/["""]/g,'');
+  }
+}
+
+function buildPageSummary(){
+  const moodScore=document.getElementById('sMood')?.textContent||'7.4';
+  const name=CU?.name?.split(' ')?.[0]||'Friend';
+  return`${greeting?.textContent||'Good day'}, ${name}. Here is your CareLoop AI dashboard summary. Your current mood score is ${moodScore} out of 10. You have a 14-day wellness streak. Your depression risk is 30 percent, classified as low risk. You have completed 38 AI therapy sessions. 5 new sessions were logged this week. All 14 AI features are active and operational. Your next reminder is at 9 AM for a 5-minute mindfulness session.`;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   ③ VOICE-TO-VOICE REAL-TIME ENGINE
+   ─ STT → Claude AI → TTS → auto-loop
+════════════════════════════════════════════════════════════════ */
+let V2V_ACTIVE=false, V2V_REC=null, V2V_HISTORY=[];
+
+function setV2VPhase(phase,userActive,aiActive,connActive){
+  const phaseEl=document.getElementById('v2vPhase');
+  const userOrb=document.getElementById('userVOrb');
+  const aiOrb=document.getElementById('aiVOrb');
+  const connector=document.getElementById('v2vConnector');
+  if(phaseEl)phaseEl.textContent=phase;
+  if(userOrb){userOrb.classList.toggle('active',userActive);}
+  if(aiOrb){aiOrb.classList.toggle('active',aiActive);}
+  if(connector){connector.classList.toggle('active',connActive);}
+}
+
+function startV2V(){
+  if(!('webkitSpeechRecognition'in window||'SpeechRecognition'in window)){
+    toast('warning','Voice-to-Voice requires Chrome or Edge');return;
+  }
+  V2V_ACTIVE=true;
+  V2V_HISTORY=[];
+  document.getElementById('v2vStartBtn').style.display='none';
+  document.getElementById('v2vStopBtn').style.display='inline-flex';
+  const log=document.getElementById('v2vLog');
+  log.innerHTML='';
+
+  setV2VPhase('🎙️ Listening to you…',true,false,true);
+  v2vListen();
+  toast('info','🔄 Voice-to-Voice session started');
+  addLog('ok','Voice-to-Voice session started',ts());
+}
+
+function stopV2V(){
+  V2V_ACTIVE=false;
+  if(V2V_REC){try{V2V_REC.abort();}catch(e){}}
+  window.speechSynthesis.cancel();
+  document.getElementById('v2vStartBtn').style.display='inline-flex';
+  document.getElementById('v2vStopBtn').style.display='none';
+  setV2VPhase('Session ended',false,false,false);
+  addLog('info','Voice-to-Voice session ended',ts());
+}
+
+function v2vListen(){
+  if(!V2V_ACTIVE)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  V2V_REC=new SR();
+  V2V_REC.lang=document.getElementById('v2vLang')?.value||'en-US';
+  V2V_REC.continuous=false;
+  V2V_REC.interimResults=false;
+
+  V2V_REC.onresult=(e)=>{
+    const text=e.results[0][0].transcript.trim();
+    v2vAddEntry('you',text);
+    setV2VPhase('⚡ AI is thinking…',false,false,true);
+    v2vGetAIReply(text);
+  };
+
+  V2V_REC.onerror=(e)=>{
+    if(e.error!=='aborted'&&V2V_ACTIVE){
+      setTimeout(v2vListen,800);
+    }
+  };
+
+  V2V_REC.onend=()=>{};
+
+  try{V2V_REC.start();setV2VPhase('🎙️ Listening…',true,false,true);}
+  catch(e){toast('warning','Voice recognition error — retrying');}
+}
+
+async function v2vGetAIReply(userText){
+  if(!V2V_ACTIVE)return;
+
+  V2V_HISTORY.push({role:'user',content:userText});
+
+  const autoReply=document.getElementById('v2vAutoTog')?.classList.contains('on');
+  if(!autoReply){
+    // Just transcribe, no AI
+    v2vAddEntry('ai','[Auto-reply off — transcription only]');
+    setV2VPhase('🎙️ Listening…',true,false,true);
+    setTimeout(v2vListen,500);
+    return;
+  }
+
+  try{
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:150,
+        system:'You are CareLoop AI voice therapist in a real-time voice conversation. Respond in 1-2 short, warm, spoken sentences only. No markdown. Natural conversational tone.',
+        messages:V2V_HISTORY.slice(-8)
+      })
+    });
+
+    let reply;
+    if(response.ok){
+      const data=await response.json();
+      reply=data.content?.[0]?.text||v2vFallback(userText);
+    }else{
+      reply=v2vFallback(userText);
+    }
+
+    V2V_HISTORY.push({role:'assistant',content:reply});
+    v2vAddEntry('ai',reply);
+    setV2VPhase('🔊 AI speaking…',false,true,true);
+
+    // Speak the reply
+    await v2vSpeak(reply);
+
+    // After speaking, listen again
+    if(V2V_ACTIVE){
+      setV2VPhase('🎙️ Listening…',true,false,true);
+      setTimeout(v2vListen,600);
+    }
+  }catch(e){
+    const fallback=v2vFallback(userText);
+    V2V_HISTORY.push({role:'assistant',content:fallback});
+    v2vAddEntry('ai',fallback);
+    await v2vSpeak(fallback);
+    if(V2V_ACTIVE)setTimeout(v2vListen,600);
+  }
+}
+
+function v2vSpeak(text){
+  return new Promise((resolve)=>{
+    if(!('speechSynthesis'in window)){resolve();return;}
+    window.speechSynthesis.cancel();
+    const utt=new SpeechSynthesisUtterance(text);
+    utt.rate=parseFloat(document.getElementById('srSpeed')?.value||'1');
+    utt.pitch=1.05;utt.volume=1;
+    const voices=window.speechSynthesis.getVoices();
+    const v=voices.find(v=>v.name.includes('Samantha')||v.name.includes('Karen')||v.lang.startsWith('en'));
+    if(v)utt.voice=v;
+    utt.onend=resolve;utt.onerror=resolve;
+    window.speechSynthesis.speak(utt);
+  });
+}
+
+function v2vAddEntry(who,text){
+  const log=document.getElementById('v2vLog');if(!log)return;
+  const entry=document.createElement('div');
+  entry.className='v2v-entry';
+  entry.innerHTML=`<span class="v2v-who ${who}">${who==='you'?'You':'AI'}</span><span class="v2v-text">${text}</span>`;
+  log.appendChild(entry);
+  log.scrollTop=log.scrollHeight;
+}
+
+function v2vFallback(msg){
+  const m=msg.toLowerCase();
+  if(['anxious','stress','worry'].some(k=>m.includes(k)))return"I hear your stress. Let's breathe together — in for 4, hold, out for 4.";
+  if(['sad','down','cry'].some(k=>m.includes(k)))return"I'm here with you. Your feelings are real and valid. Tell me more.";
+  if(['happy','great','good'].some(k=>m.includes(k)))return"That's wonderful to hear! Your positivity is noted in your wellness journal.";
+  return"I'm listening. Please tell me more about how you're feeling right now.";
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   ACCESSIBILITY: ARIA LIVE REGION
+════════════════════════════════════════════════════════════════ */
+(function initARIA(){
+  // Create hidden live region for screen reader announcements
+  const live=document.createElement('div');
+  live.id='aria-live';
+  live.setAttribute('aria-live','polite');
+  live.setAttribute('aria-atomic','true');
+  live.setAttribute('role','status');
+  live.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;';
+  document.body.appendChild(live);
+
+  // Announce page changes
+  const origGpOuter=gp;
+  window.gpWithAria=function(id){
+    origGpOuter(id);
+    const pageName=id.replace('p-','').replace(/-/g,' ');
+    announceAria('Navigated to '+pageName+' page');
+  };
+})();
+
+function announceAria(text){
+  const live=document.getElementById('aria-live');
+  if(live){live.textContent='';setTimeout(()=>{live.textContent=text;},50);}
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FLOATING VOICE BUTTON (always visible)
+════════════════════════════════════════════════════════════════ */
+(function createFloatingVoiceBtn(){
+  const btn=document.createElement('div');
+  btn.id='floatingVoiceBtn';
+  btn.title='Voice Assistant';
+  btn.innerHTML='🎙️';
+  btn.style.cssText=`
+    position:fixed;bottom:28px;right:28px;z-index:500;
+    width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(135deg,var(--neo),var(--plasma2));
+    border:2px solid rgba(245,158,11,0.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;cursor:none;
+    box-shadow:0 4px 24px rgba(245,158,11,0.4);
+    transition:all 0.3s cubic-bezier(0.16,1,0.3,1);
+    animation:floatPulse 3s ease-in-out infinite;
+  `;
+  btn.addEventListener('click',()=>{
+    // Scroll to voice hub on dashboard, or toggle VA
+    gp('p-dashboard');
+    setTimeout(()=>{
+      const hub=document.getElementById('voice-hub-row');
+      if(hub)hub.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(toggleVA,400);
+    },200);
+  });
+  // Hover effect
+  btn.addEventListener('mouseover',()=>{btn.style.transform='scale(1.15)';btn.style.boxShadow='0 6px 32px rgba(245,158,11,0.6)';});
+  btn.addEventListener('mouseout',()=>{btn.style.transform='scale(1)';btn.style.boxShadow='0 4px 24px rgba(245,158,11,0.4)';});
+  document.body.appendChild(btn);
+
+  // Add float animation
+  const style=document.createElement('style');
+  style.textContent='@keyframes floatPulse{0%,100%{box-shadow:0 4px 24px rgba(245,158,11,0.4);}50%{box-shadow:0 4px 40px rgba(245,158,11,0.6),0 0 0 8px rgba(245,158,11,0.08);}}';
+  document.head.appendChild(style);
+})();
+
+async function streamText(fullText){
+  const msgs=document.getElementById('chatMsgs');if(!msgs)return;
+  const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const div=document.createElement('div');div.className='msg ai';
+  div.innerHTML='<div class="msg-av ai-av">🤝</div><div><div class="bub" id="streaming-bub" style="max-width:72%;padding:11px 16px;font-size:13px;line-height:1.7;background:var(--layer2);border:1px solid var(--b0);border-radius:4px 18px 18px 18px;"></div><div class="btime">'+t+'</div></div>';
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+  const bub=document.getElementById('streaming-bub');
+  const words=fullText.split(' ');let displayed='';
+  for(let i=0;i<words.length;i++){
+    displayed+=(i===0?'':' ')+words[i];
+    if(bub)bub.textContent=displayed;
+    msgs.scrollTop=msgs.scrollHeight;
+    await new Promise(r=>setTimeout(r,28+Math.random()*22));
+  }
+}
+</script>
+</body>
+</html>
+
+</script>
+</body>
+</html>
